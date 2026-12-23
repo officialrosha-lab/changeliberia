@@ -1,10 +1,11 @@
 import Link from 'next/link';
+import { Zap, Lock, MapPin } from 'lucide-react';
 import { FadeInOnScroll } from './scroll-animations';
 
 const FEATURES = [
-  { icon: '⚡', text: 'Start in under 3 minutes' },
-  { icon: '🔒', text: 'Verified signatures only' },
-  { icon: '📍', text: 'Reach the right Liberian leaders' },
+  { Icon: Zap, text: 'Start in under 3 minutes' },
+  { Icon: Lock, text: 'Verified signatures only' },
+  { Icon: MapPin, text: 'Reach the right Liberian leaders' },
 ];
 
 export function HomeDraftCta() {
@@ -39,8 +40,8 @@ export function HomeDraftCta() {
               <div className="flex flex-col justify-center gap-4 border-t border-emerald-100 bg-emerald-600/5 p-8 dark:border-emerald-900/40 dark:bg-emerald-950/20 md:border-l md:border-t-0 md:p-10">
                 {FEATURES.map((f) => (
                   <div key={f.text} className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xl dark:bg-emerald-950">
-                      {f.icon}
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">
+                      <f.Icon className="h-5 w-5" aria-hidden />
                     </div>
                     <p className="text-sm font-medium text-zinc-700 dark:text-neutral-300">
                       {f.text}

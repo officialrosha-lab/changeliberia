@@ -1,43 +1,44 @@
 import Link from 'next/link';
+import { PenLine, Search, Handshake, BarChart3, Send, Megaphone } from 'lucide-react';
 import { FadeInOnScroll } from './scroll-animations';
 import { StaggerContainer, StaggerItem } from './animations';
 
 const STEPS = [
   {
     n: '1',
-    emoji: '✍️',
+    Icon: PenLine,
     title: 'Submit your issue',
     detail: 'Describe what needs to change. Choose categories, add prior actions taken, and set your signature goal. Takes under 3 minutes.',
   },
   {
     n: '2',
-    emoji: '🔎',
+    Icon: Search,
     title: 'Petition is reviewed',
     detail: 'Our team checks it within 24–48 hours to make sure it’s a real civic issue — not to decide whether your complaint is valid.',
   },
   {
     n: '3',
-    emoji: '🤝',
+    Icon: Handshake,
     title: 'People sign & support',
-    detail: 'Share your petition. Verified Liberian signatures carry far more weight with decision-makers than unverified ones.',
+    detail: 'Share your petition. A verified Liberian signature carries far more weight with decision-makers than an anonymous one.',
   },
   {
     n: '4',
-    emoji: '📊',
+    Icon: BarChart3,
     title: 'Threshold reached',
-    detail: 'At 1,000 verified signatures a formal PDF report is generated, ready for official submission to the right authority.',
+    detail: 'At 1,000 verified signatures, we generate a formal PDF report, ready for official submission to the right authority.',
   },
   {
     n: '5',
-    emoji: '📬',
+    Icon: Send,
     title: 'Delivered to authority',
-    detail: 'Smart routing identifies the correct Ministry, Legislature, or County official and delivers the petition formally with a digital record.',
+    detail: 'We route it to the correct Ministry, Legislature, or County official and deliver it formally, with a digital record to prove it.',
   },
   {
     n: '6',
-    emoji: '📣',
+    Icon: Megaphone,
     title: 'Response tracked publicly',
-    detail: 'The official response — or silence — is tracked and shown publicly on the petition page. No response is also a public fact.',
+    detail: 'We track the official response — or the silence — and post it on the petition page. Silence is a public fact too.',
   },
 ];
 
@@ -68,8 +69,8 @@ export function HomeHowItWorks() {
               <StaggerItem key={s.n}>
                 <div className="relative rounded-2xl border border-zinc-100 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-neutral-800">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-lg shadow-sm dark:bg-emerald-500">
-                      {s.emoji}
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white shadow-sm dark:bg-emerald-500">
+                      <s.Icon className="h-5 w-5" aria-hidden />
                     </div>
                     <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-xs font-extrabold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                       {s.n}
