@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { DollarSign, BarChart3, Calendar, Landmark, CreditCard } from 'lucide-react';
 
 interface DonationMetrics {
   totalRaised: number;
@@ -46,28 +47,28 @@ export function AdminDonationRevenue({
     {
       label: 'Total Raised',
       value: `$${metrics.totalRaised.toLocaleString()}`,
-      icon: '💰',
+      Icon: DollarSign,
       color: 'from-emerald-500 to-emerald-600',
       subtext: `${metrics.totalDonors} donors`,
     },
     {
       label: 'Average Donation',
       value: `$${metrics.averageDonation.toFixed(2)}`,
-      icon: '📊',
+      Icon: BarChart3,
       color: 'from-blue-500 to-blue-600',
       subtext: `Median: $${Math.round(metrics.averageDonation * 0.8)}`,
     },
     {
       label: 'Monthly Recurring',
       value: `$${(metrics.recurringDonations * 30).toLocaleString()}`,
-      icon: '📅',
+      Icon: Calendar,
       color: 'from-purple-500 to-purple-600',
       subtext: `${metrics.recurringDonations} subscriptions`,
     },
     {
       label: 'Payout (Weekly)',
       value: `$${Math.round(metrics.chargeTotal * 0.97).toLocaleString()}`,
-      icon: '🏦',
+      Icon: Landmark,
       color: 'from-orange-500 to-orange-600',
       subtext: 'After Stripe fees (2.9% + $0.30)',
     },
@@ -130,7 +131,7 @@ export function AdminDonationRevenue({
 
             <div className="relative">
               <div className="flex items-start justify-between mb-4">
-                <span className="text-3xl">{card.icon}</span>
+                <card.Icon className="h-7 w-7 text-zinc-700 dark:text-zinc-300" aria-hidden />
               </div>
 
               <p className="text-sm font-semibold text-zinc-600 dark:text-zinc-400 mb-1">
@@ -375,8 +376,8 @@ export function AdminDonationRevenue({
         transition={{ delay: 0.45 }}
         className="bg-gradient-to-r from-orange-50 to-yellow-50 dark:from-orange-900/20 dark:to-yellow-900/20 rounded-lg border border-orange-200 dark:border-orange-800 p-6"
       >
-        <h3 className="text-lg font-bold text-orange-900 dark:text-orange-100 mb-4">
-          💳 Payout Information
+        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-orange-900 dark:text-orange-100">
+          <CreditCard className="h-5 w-5" aria-hidden /> Payout Information
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

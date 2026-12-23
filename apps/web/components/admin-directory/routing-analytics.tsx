@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
+import { CheckCircle2, XCircle, Clock } from 'lucide-react';
 import { apiGet } from '../../lib/api';
 import { useAuthStore } from '../../lib/store';
 
@@ -150,16 +151,16 @@ export function RoutingAnalytics() {
                   </td>
                   <td className="px-4 py-3">
                     {event.emailDeliveredAt ? (
-                      <span className="inline-block px-2 py-1 text-xs rounded-full bg-green-100 text-green-700 dark:bg-emerald-900 dark:text-emerald-300">
-                        ✓ Delivered
+                      <span className="inline-flex items-center gap-1 px-2 py-1 text-xs rounded-full bg-green-100 text-green-700 dark:bg-emerald-900 dark:text-emerald-300">
+                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Delivered
                       </span>
                     ) : event.emailFailureReason ? (
-                      <span className="inline-block px-2 py-1 text-xs rounded-full bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300">
-                        ✗ Failed
+                      <span className="inline-flex items-center gap-1 px-2 py-1 text-xs rounded-full bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300">
+                        <XCircle className="h-3.5 w-3.5" aria-hidden /> Failed
                       </span>
                     ) : event.emailSentAt ? (
-                      <span className="inline-block px-2 py-1 text-xs rounded-full bg-yellow-100 text-yellow-700 dark:bg-amber-950/30 dark:text-amber-400">
-                        ⊙ Pending
+                      <span className="inline-flex items-center gap-1 px-2 py-1 text-xs rounded-full bg-yellow-100 text-yellow-700 dark:bg-amber-950/30 dark:text-amber-400">
+                        <Clock className="h-3.5 w-3.5" aria-hidden /> Pending
                       </span>
                     ) : (
                       <span className="inline-block px-2 py-1 text-xs rounded-full bg-zinc-100 text-zinc-700 dark:bg-neutral-700 dark:text-neutral-200">

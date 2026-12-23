@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { BarChart, Bar, PieChart, Pie, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell, TooltipValueType } from 'recharts';
+import { Package, Target, Pencil } from 'lucide-react';
 
 interface BundleChunk {
   name: string;
@@ -134,9 +135,9 @@ export function AdminBundleAnalyzer() {
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
-            className="text-4xl mb-4"
+            className="mb-4 flex justify-center"
           >
-            📦
+            <Package className="h-10 w-10 text-zinc-500 dark:text-zinc-400" aria-hidden />
           </motion.div>
           <p className="text-zinc-600 dark:text-zinc-400">Analyzing bundle...</p>
         </div>
@@ -429,8 +430,8 @@ export function AdminBundleAnalyzer() {
         transition={{ delay: 0.5 }}
         className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg p-6"
       >
-        <h3 className="text-lg font-bold text-amber-900 dark:text-amber-100 mb-4">
-          🎯 Optimization Opportunities
+        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-amber-900 dark:text-amber-100">
+          <Target className="h-5 w-5" aria-hidden /> Optimization Opportunities
         </h3>
 
         <ul className="space-y-2 text-sm text-amber-800 dark:text-amber-200">
@@ -438,9 +439,12 @@ export function AdminBundleAnalyzer() {
             .sort((a, b) => b.size - a.size)
             .slice(0, 3)
             .map((chunk) => (
-              <li key={chunk.name}>
-                ✏️ <strong>{chunk.name}</strong> is {chunk.percentage}% of your bundle. Consider code
-                splitting or lazy loading this module.
+              <li key={chunk.name} className="flex items-start gap-1.5">
+                <Pencil className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+                <span>
+                  <strong>{chunk.name}</strong> is {chunk.percentage}% of your bundle. Consider code
+                  splitting or lazy loading this module.
+                </span>
               </li>
             ))}
         </ul>

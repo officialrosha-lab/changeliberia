@@ -3,6 +3,21 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LineChart, Line, PieChart, Pie, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, TooltipValueType } from 'recharts';
+import {
+  CheckCircle2,
+  AlertTriangle,
+  XCircle,
+  AlertCircle,
+  Lock,
+  Search,
+  TrendingUp,
+  Unlock,
+  Globe2,
+  Zap,
+  Lightbulb,
+  Download,
+  type LucideIcon,
+} from 'lucide-react';
 
 interface SecurityAuditResult {
   category: string;
@@ -149,16 +164,16 @@ export function AdminSecurityAudit() {
     return 'from-red-500 to-red-600';
   };
 
-  const getStatusIcon = (status: string): string => {
+  const getStatusIcon = (status: string): LucideIcon => {
     switch (status) {
       case 'pass':
-        return '✅';
+        return CheckCircle2;
       case 'warn':
-        return '⚠️';
+        return AlertTriangle;
       case 'fail':
-        return '❌';
+        return XCircle;
       default:
-        return '•';
+        return AlertCircle;
     }
   };
 
@@ -188,9 +203,9 @@ export function AdminSecurityAudit() {
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
-            className="text-4xl mb-4"
+            className="mb-4 flex justify-center"
           >
-            🔒
+            <Lock className="h-10 w-10 text-zinc-500 dark:text-zinc-400" aria-hidden />
           </motion.div>
           <p className="text-zinc-600 dark:text-zinc-400">Running security audit...</p>
         </div>
@@ -243,10 +258,22 @@ export function AdminSecurityAudit() {
             <span className="text-2xl opacity-75">/100</span>
           </motion.div>
 
-          <p className="text-sm opacity-90">
-            {metrics.overallScore >= 90 && '✅ Excellent security posture'}
-            {metrics.overallScore >= 70 && metrics.overallScore < 90 && '⚠️ Good, but review warnings'}
-            {metrics.overallScore < 70 && '🔴 Critical issues need attention'}
+          <p className="flex items-center gap-1.5 text-sm opacity-90">
+            {metrics.overallScore >= 90 && (
+              <>
+                <CheckCircle2 className="h-4 w-4" aria-hidden /> Excellent security posture
+              </>
+            )}
+            {metrics.overallScore >= 70 && metrics.overallScore < 90 && (
+              <>
+                <AlertTriangle className="h-4 w-4" aria-hidden /> Good, but review warnings
+              </>
+            )}
+            {metrics.overallScore < 70 && (
+              <>
+                <AlertCircle className="h-4 w-4" aria-hidden /> Critical issues need attention
+              </>
+            )}
           </p>
         </div>
 
@@ -265,15 +292,27 @@ export function AdminSecurityAudit() {
           <motion.button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-4 py-2 font-semibold transition-all border-b-2 ${
+            className={`flex items-center gap-1.5 px-4 py-2 font-semibold transition-all border-b-2 ${
               activeTab === tab
                 ? 'border-emerald-600 dark:border-emerald-500 text-emerald-600 dark:text-emerald-400'
                 : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
             }`}
           >
-            {tab === 'overview' && '🔍 Overview'}
-            {tab === 'threats' && '⚠️ Threats'}
-            {tab === 'history' && '📈 History'}
+            {tab === 'overview' && (
+              <>
+                <Search className="h-4 w-4" aria-hidden /> Overview
+              </>
+            )}
+            {tab === 'threats' && (
+              <>
+                <AlertTriangle className="h-4 w-4" aria-hidden /> Threats
+              </>
+            )}
+            {tab === 'history' && (
+              <>
+                <TrendingUp className="h-4 w-4" aria-hidden /> History
+              </>
+            )}
           </motion.button>
         ))}
       </div>
@@ -379,9 +418,10 @@ export function AdminSecurityAudit() {
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
-                          <span className="text-2xl">
-                            {getStatusIcon(result.status)}
-                          </span>
+                          {(() => {
+                            const StatusIcon = getStatusIcon(result.status);
+                            return <StatusIcon className="h-6 w-6" aria-hidden />;
+                          })()}
                           <h4 className="font-semibold text-zinc-900 dark:text-zinc-100">
                             {result.category}
                           </h4>
@@ -437,8 +477,8 @@ export function AdminSecurityAudit() {
                 animate={{ opacity: 1 }}
                 className="bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-lg p-6 text-center"
               >
-                <p className="text-emerald-700 dark:text-emerald-300">
-                  ✅ No active threats detected
+                <p className="flex items-center justify-center gap-1.5 text-emerald-700 dark:text-emerald-300">
+                  <CheckCircle2 className="h-4 w-4" aria-hidden /> No active threats detected
                 </p>
               </motion.div>
             ) : (
@@ -452,11 +492,27 @@ export function AdminSecurityAudit() {
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <h4 className="font-semibold mb-1">
-                        {threat.type === 'failed_login' && '🔓 Failed Login Attempts'}
-                        {threat.type === 'suspicious_activity' && '🌍 Suspicious Activity'}
-                        {threat.type === 'lockout' && '🔐 Account Lockout'}
-                        {threat.type === 'session_anomaly' && '⚡ Session Anomaly'}
+                      <h4 className="mb-1 flex items-center gap-1.5 font-semibold">
+                        {threat.type === 'failed_login' && (
+                          <>
+                            <Unlock className="h-4 w-4" aria-hidden /> Failed Login Attempts
+                          </>
+                        )}
+                        {threat.type === 'suspicious_activity' && (
+                          <>
+                            <Globe2 className="h-4 w-4" aria-hidden /> Suspicious Activity
+                          </>
+                        )}
+                        {threat.type === 'lockout' && (
+                          <>
+                            <Lock className="h-4 w-4" aria-hidden /> Account Lockout
+                          </>
+                        )}
+                        {threat.type === 'session_anomaly' && (
+                          <>
+                            <Zap className="h-4 w-4" aria-hidden /> Session Anomaly
+                          </>
+                        )}
                       </h4>
                       <p className="text-sm opacity-90 mb-2">{threat.description}</p>
                       <p className="text-xs opacity-75">User: {threat.userId}</p>
@@ -516,18 +572,24 @@ export function AdminSecurityAudit() {
         transition={{ delay: 0.4 }}
         className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-6"
       >
-        <h3 className="text-lg font-bold text-blue-900 dark:text-blue-100 mb-4">
-          💡 Security Recommendations
+        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-blue-900 dark:text-blue-100">
+          <Lightbulb className="h-5 w-5" aria-hidden /> Security Recommendations
         </h3>
 
         <ul className="space-y-2 text-sm text-blue-800 dark:text-blue-200">
-          <li>✅ Enable MFA for all admin accounts</li>
-          <li>✅ Rotate API keys quarterly</li>
-          <li>✅ Monitor authentication logs for anomalies</li>
-          <li>✅ Keep dependencies updated (run npm audit regularly)</li>
-          <li>✅ Use environment variables for sensitive data</li>
-          <li>✅ Implement WAF (Web Application Firewall)</li>
-          <li>✅ Conduct annual penetration testing</li>
+          {[
+            'Enable MFA for all admin accounts',
+            'Rotate API keys quarterly',
+            'Monitor authentication logs for anomalies',
+            'Keep dependencies updated (run npm audit regularly)',
+            'Use environment variables for sensitive data',
+            'Implement WAF (Web Application Firewall)',
+            'Conduct annual penetration testing',
+          ].map((tip) => (
+            <li key={tip} className="flex items-start gap-1.5">
+              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> {tip}
+            </li>
+          ))}
         </ul>
       </motion.div>
 
@@ -549,9 +611,9 @@ export function AdminSecurityAudit() {
           a.download = `security-audit-${Date.now()}.json`;
           a.click();
         }}
-        className="w-full px-6 py-3 bg-zinc-600 hover:bg-zinc-700 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-white rounded-lg font-semibold transition-all"
+        className="flex w-full items-center justify-center gap-1.5 px-6 py-3 bg-zinc-600 hover:bg-zinc-700 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-white rounded-lg font-semibold transition-all"
       >
-        📥 Export Audit Report
+        <Download className="h-4 w-4" aria-hidden /> Export Audit Report
       </motion.button>
     </motion.div>
   );

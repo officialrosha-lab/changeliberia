@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import { X } from 'lucide-react';
 import { apiPatch } from '../../lib/api';
 import { useFocusTrap } from '../../lib/use-focus-trap';
 
@@ -190,7 +191,7 @@ export function AdminAmbassadorsPanel({ initialApplications }: AdminAmbassadorsP
                 onClick={() => setSelectedId(null)}
                 className="text-zinc-500 hover:text-zinc-700 dark:text-neutral-400 dark:hover:text-neutral-200"
               >
-                ✕
+                <X className="h-5 w-5" aria-hidden />
               </button>
             </div>
 

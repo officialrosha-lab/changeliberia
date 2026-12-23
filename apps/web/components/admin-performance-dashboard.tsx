@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Zap, CheckCircle2, AlertTriangle, AlertCircle, BarChart3, Package, Settings, Lightbulb, Download } from 'lucide-react';
 import type { PerformanceReport, WebVitals } from '../lib/performance-monitor';
 import performanceMonitor from '../lib/performance-monitor';
 
@@ -93,9 +94,9 @@ export function AdminPerformanceDashboard({}: AdminPerformanceDashboardProps) {
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
-            className="text-4xl mb-4"
+            className="mb-4 flex justify-center"
           >
-            ⚡
+            <Zap className="h-10 w-10 text-zinc-500 dark:text-zinc-400" aria-hidden />
           </motion.div>
           <p className="text-zinc-600 dark:text-zinc-400">Collecting performance metrics...</p>
         </div>
@@ -142,10 +143,22 @@ export function AdminPerformanceDashboard({}: AdminPerformanceDashboardProps) {
             <span className="text-2xl opacity-75">/100</span>
           </motion.div>
 
-          <p className="text-sm opacity-90">
-            {performanceScore >= 90 && '✅ Excellent performance'}
-            {performanceScore >= 70 && performanceScore < 90 && '⚠️ Good, but room for improvement'}
-            {performanceScore < 70 && '🔴 Needs optimization'}
+          <p className="flex items-center gap-1.5 text-sm opacity-90">
+            {performanceScore >= 90 && (
+              <>
+                <CheckCircle2 className="h-4 w-4" aria-hidden /> Excellent performance
+              </>
+            )}
+            {performanceScore >= 70 && performanceScore < 90 && (
+              <>
+                <AlertTriangle className="h-4 w-4" aria-hidden /> Good, but room for improvement
+              </>
+            )}
+            {performanceScore < 70 && (
+              <>
+                <AlertCircle className="h-4 w-4" aria-hidden /> Needs optimization
+              </>
+            )}
           </p>
         </div>
 
@@ -165,15 +178,27 @@ export function AdminPerformanceDashboard({}: AdminPerformanceDashboardProps) {
           <motion.button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-4 py-2 font-semibold transition-all border-b-2 ${
+            className={`flex items-center gap-1.5 px-4 py-2 font-semibold transition-all border-b-2 ${
               activeTab === tab
                 ? 'border-emerald-600 dark:border-emerald-500 text-emerald-600 dark:text-emerald-400'
                 : 'border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
             }`}
           >
-            {tab === 'vitals' && '📊 Core Web Vitals'}
-            {tab === 'resources' && '📦 Resources'}
-            {tab === 'custom' && '⚙️ Custom Metrics'}
+            {tab === 'vitals' && (
+              <>
+                <BarChart3 className="h-4 w-4" aria-hidden /> Core Web Vitals
+              </>
+            )}
+            {tab === 'resources' && (
+              <>
+                <Package className="h-4 w-4" aria-hidden /> Resources
+              </>
+            )}
+            {tab === 'custom' && (
+              <>
+                <Settings className="h-4 w-4" aria-hidden /> Custom Metrics
+              </>
+            )}
           </motion.button>
         ))}
       </div>
@@ -218,11 +243,10 @@ export function AdminPerformanceDashboard({}: AdminPerformanceDashboardProps) {
                     </motion.p>
 
                     <div className="flex items-center justify-between text-xs opacity-75">
-                      <span>
-                        {metric!.rating === 'good' && '✅'}
-                        {metric!.rating === 'needs improvement' && '⚠️'}
-                        {metric!.rating === 'poor' && '❌'}
-                        {' '}
+                      <span className="inline-flex items-center gap-1">
+                        {metric!.rating === 'good' && <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />}
+                        {metric!.rating === 'needs improvement' && <AlertTriangle className="h-3.5 w-3.5" aria-hidden />}
+                        {metric!.rating === 'poor' && <AlertCircle className="h-3.5 w-3.5" aria-hidden />}
                         {metric!.rating.charAt(0).toUpperCase() + metric!.rating.slice(1)}
                       </span>
                       <span>
@@ -321,18 +345,24 @@ export function AdminPerformanceDashboard({}: AdminPerformanceDashboardProps) {
         transition={{ delay: 0.3 }}
         className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-6"
       >
-        <h3 className="text-lg font-bold text-blue-900 dark:text-blue-100 mb-4">
-          💡 Optimization Tips
+        <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-blue-900 dark:text-blue-100">
+          <Lightbulb className="h-5 w-5" aria-hidden /> Optimization Tips
         </h3>
 
         <ul className="space-y-2 text-sm text-blue-800 dark:text-blue-200">
-          <li>✅ Minimize JavaScript for faster LCP</li>
-          <li>✅ Optimize images with WebP format</li>
-          <li>✅ Use lazy loading for below-fold content</li>
-          <li>✅ Enable gzip compression on server</li>
-          <li>✅ Implement caching headers for assets</li>
-          <li>✅ Split large bundles with code splitting</li>
-          <li>✅ Monitor CLS with intersection observers</li>
+          {[
+            'Minimize JavaScript for faster LCP',
+            'Optimize images with WebP format',
+            'Use lazy loading for below-fold content',
+            'Enable gzip compression on server',
+            'Implement caching headers for assets',
+            'Split large bundles with code splitting',
+            'Monitor CLS with intersection observers',
+          ].map((tip) => (
+            <li key={tip} className="flex items-start gap-1.5">
+              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> {tip}
+            </li>
+          ))}
         </ul>
       </motion.div>
 
@@ -349,9 +379,9 @@ export function AdminPerformanceDashboard({}: AdminPerformanceDashboardProps) {
           a.download = `performance-metrics-${Date.now()}.json`;
           a.click();
         }}
-        className="w-full px-6 py-3 bg-zinc-600 hover:bg-zinc-700 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-white rounded-lg font-semibold transition-all"
+        className="flex w-full items-center justify-center gap-1.5 px-6 py-3 bg-zinc-600 hover:bg-zinc-700 dark:bg-zinc-700 dark:hover:bg-zinc-600 text-white rounded-lg font-semibold transition-all"
       >
-        📥 Export Metrics
+        <Download className="h-4 w-4" aria-hidden /> Export Metrics
       </motion.button>
     </motion.div>
   );

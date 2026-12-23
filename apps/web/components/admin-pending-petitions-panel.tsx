@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { CheckCircle2 } from 'lucide-react';
 import { apiDelete, apiPatch } from '../lib/api';
 import { useAuthStore } from '../lib/store';
 import { useToast } from '../lib/toast-context';
@@ -179,8 +180,9 @@ export function AdminPendingPetitionsPanel({ initial }: { initial: Petition[] })
                         ))}
                       </div>
                       {selectedCat && (
-                        <p className="mt-2 text-xs text-emerald-600 dark:text-emerald-400 font-medium">
-                          ✓ {CATEGORIES.find((c) => c.id === selectedCat)?.label} selected
+                        <p className="mt-2 flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
+                          {CATEGORIES.find((c) => c.id === selectedCat)?.label} selected
                         </p>
                       )}
                     </div>

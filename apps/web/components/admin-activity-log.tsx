@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { CheckCircle2, XCircle } from 'lucide-react';
 import { apiGet } from '../lib/api';
 import { useAuthStore } from '../lib/store';
 
@@ -181,9 +182,17 @@ export function AdminActivityLog() {
 
   const getStatusBadge = (status: string) => {
     if (status === 'SUCCESS') {
-      return <span className="inline-block px-2 py-1 text-xs font-semibold rounded bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">✓ Success</span>;
+      return (
+        <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold rounded bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
+          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Success
+        </span>
+      );
     }
-    return <span className="inline-block px-2 py-1 text-xs font-semibold rounded bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300">✗ Failed</span>;
+    return (
+      <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold rounded bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300">
+        <XCircle className="h-3.5 w-3.5" aria-hidden /> Failed
+      </span>
+    );
   };
 
   const formatDate = (date: string) => {

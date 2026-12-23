@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Zap, CheckCircle2, PenLine } from 'lucide-react';
 import { Breadcrumb } from '../../components/breadcrumb';
 import { SearchBar, type SearchFilters } from '../../components/search-bar';
 import { EmptyState, EmptyStateUserPetitions, EmptyStateDashboard } from '../../components/empty-state';
@@ -88,7 +89,7 @@ export default function ComponentShowcase() {
             <div className="p-6 bg-zinc-50 dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800">
               <h3 className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-4">Custom Empty State</h3>
               <EmptyState
-                icon="⚡"
+                icon={Zap}
                 title="Feature Coming Soon"
                 description="This feature is under development. Check back soon for updates!"
               />
@@ -186,13 +187,13 @@ export default function ComponentShowcase() {
         <section>
           <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4">Implementation Notes</h2>
           <div className="p-6 bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded-lg text-sm text-blue-900 dark:text-blue-100 space-y-2">
-            <p>✅ All components are TypeScript-strict and React 19 compatible</p>
-            <p>✅ Dark mode support verified on all components</p>
-            <p>✅ Mobile-responsive with Tailwind CSS breakpoints</p>
-            <p>✅ Animations use Framer Motion for smooth transitions</p>
-            <p>✅ Accessibility features: focus indicators, ARIA labels, keyboard navigation</p>
-            <p>✅ Toast system globally available via `useToast()` hook</p>
-            <p>📝 Next step: Integrate into actual app pages and test with real data</p>
+            <p className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden /> All components are TypeScript-strict and React 19 compatible</p>
+            <p className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden /> Dark mode support verified on all components</p>
+            <p className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden /> Mobile-responsive with Tailwind CSS breakpoints</p>
+            <p className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden /> Animations use Framer Motion for smooth transitions</p>
+            <p className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden /> Accessibility features: focus indicators, ARIA labels, keyboard navigation</p>
+            <p className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden /> Toast system globally available via `useToast()` hook</p>
+            <p className="flex items-center gap-1.5"><PenLine className="h-4 w-4 shrink-0" aria-hidden /> Next step: Integrate into actual app pages and test with real data</p>
           </div>
         </section>
       </div>

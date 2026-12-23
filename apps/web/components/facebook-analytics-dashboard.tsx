@@ -1,6 +1,21 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import {
+  Share2,
+  MousePointerClick,
+  CheckCircle2,
+  Globe2,
+  BarChart3,
+  DollarSign,
+  TrendingUp,
+  Trophy,
+  Medal,
+  Award,
+  Lightbulb,
+  ArrowRight,
+  type LucideIcon,
+} from 'lucide-react';
 
 type Analytics = {
   totalShares: number;
@@ -99,10 +114,11 @@ export function FacebookAnalyticsDashboard({ petitionId, isOwner = false }: Prop
   }: {
     label: string;
     value: string | number;
-    icon: string;
+    icon: LucideIcon;
     subtext?: string;
     color?: string;
   }) => {
+    const Icon = icon;
     const colorClasses = {
       blue: 'bg-blue-50 border-blue-200 dark:bg-blue-900/40 dark:border-blue-800',
       green: 'bg-green-50 border-green-200 dark:bg-green-950/30 dark:border-green-800',
@@ -113,7 +129,7 @@ export function FacebookAnalyticsDashboard({ petitionId, isOwner = false }: Prop
     return (
       <div className={`rounded-lg border-2 p-4 ${colorClasses[color as keyof typeof colorClasses]}`}>
         <div className="flex items-center gap-3">
-          <span className="text-3xl">{icon}</span>
+          <Icon className="h-7 w-7 shrink-0" aria-hidden />
           <div>
             <p className="text-xs font-semibold text-zinc-600 dark:text-neutral-300">{label}</p>
             <p className="text-2xl font-bold text-zinc-900 mt-0.5 dark:text-white">{value}</p>
@@ -133,27 +149,27 @@ export function FacebookAnalyticsDashboard({ petitionId, isOwner = false }: Prop
           <StatCard
             label="Total Shares"
             value={analytics.totalShares}
-            icon="📤"
+            icon={Share2}
             color="blue"
           />
           <StatCard
             label="Clicks"
             value={analytics.clicks}
-            icon="👆"
+            icon={MousePointerClick}
             subtext={`${Math.round((analytics.clicks / Math.max(analytics.totalShares, 1)) * 100)}% CTR`}
             color="green"
           />
           <StatCard
             label="Conversions"
             value={analytics.conversions}
-            icon="✓"
+            icon={CheckCircle2}
             subtext={`${Math.round(analytics.conversionRate)}% rate`}
             color="purple"
           />
           <StatCard
             label="Reach"
             value={Math.round(analytics.reachEstimate)}
-            icon="🌐"
+            icon={Globe2}
             subtext="estimated"
             color="orange"
           />
@@ -168,19 +184,19 @@ export function FacebookAnalyticsDashboard({ petitionId, isOwner = false }: Prop
             <StatCard
               label="Tracked Events"
               value={pixelAnalytics.totalEvents}
-              icon="📊"
+              icon={BarChart3}
               color="blue"
             />
             <StatCard
               label="Pixel Conversions"
               value={pixelAnalytics.totalConversions}
-              icon="💰"
+              icon={DollarSign}
               color="green"
             />
             <StatCard
               label="Conversion Value"
               value={Math.round(pixelAnalytics.totalConversionValue)}
-              icon="📈"
+              icon={TrendingUp}
               subtext="Trust Points"
               color="purple"
             />
@@ -209,8 +225,14 @@ export function FacebookAnalyticsDashboard({ petitionId, isOwner = false }: Prop
                     </p>
                   </div>
                 </div>
-                <span className="text-2xl">
-                  {idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉'}
+                <span className="text-blue-600 dark:text-blue-400">
+                  {idx === 0 ? (
+                    <Trophy className="h-6 w-6" aria-hidden />
+                  ) : idx === 1 ? (
+                    <Medal className="h-6 w-6" aria-hidden />
+                  ) : (
+                    <Award className="h-6 w-6" aria-hidden />
+                  )}
                 </span>
               </div>
             ))}
@@ -220,22 +242,34 @@ export function FacebookAnalyticsDashboard({ petitionId, isOwner = false }: Prop
 
       {/* Insights */}
       <div className="rounded-lg border border-blue-200 bg-blue-50 p-4 dark:border-blue-800 dark:bg-blue-900/40">
-        <p className="font-semibold text-sm text-blue-900 dark:text-blue-200">💡 Insights</p>
+        <p className="flex items-center gap-1.5 font-semibold text-sm text-blue-900 dark:text-blue-200">
+          <Lightbulb className="h-4 w-4" aria-hidden /> Insights
+        </p>
         <ul className="mt-2 space-y-1 text-xs text-blue-800 dark:text-blue-300">
           {analytics.conversionRate > 15 && (
-            <li>✓ Your petition has a strong conversion rate! Keep sharing.</li>
+            <li className="flex items-start gap-1.5">
+              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> Your petition has a strong conversion rate! Keep sharing.
+            </li>
           )}
           {analytics.totalShares > 50 && (
-            <li>✓ You&apos;re a share expert! You&apos;ve reached viral status.</li>
+            <li className="flex items-start gap-1.5">
+              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> You&apos;re a share expert! You&apos;ve reached viral status.
+            </li>
           )}
           {Math.round((analytics.clicks / Math.max(analytics.totalShares, 1)) * 100) > 20 && (
-            <li>✓ High engagement! Your shares are getting noticed.</li>
+            <li className="flex items-start gap-1.5">
+              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> High engagement! Your shares are getting noticed.
+            </li>
           )}
           {analytics.reachEstimate > 1000 && (
-            <li>✓ Massive reach! Your network is actively engaged.</li>
+            <li className="flex items-start gap-1.5">
+              <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> Massive reach! Your network is actively engaged.
+            </li>
           )}
           {analytics.totalShares === 0 && (
-            <li>👉 Start sharing to build viral momentum and reach more people.</li>
+            <li className="flex items-start gap-1.5">
+              <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> Start sharing to build viral momentum and reach more people.
+            </li>
           )}
         </ul>
       </div>

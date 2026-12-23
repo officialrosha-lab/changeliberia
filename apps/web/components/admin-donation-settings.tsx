@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { AlertTriangle, Loader2, Link2, Lightbulb, CheckCircle2, XCircle, Trash2 } from 'lucide-react';
 import { useToast } from '../lib/toast-context';
 import { useFocusTrap } from '../lib/use-focus-trap';
 
@@ -153,8 +154,8 @@ export function AdminDonationSettings({
         >
           <div className="flex items-start justify-between gap-4">
             <div>
-              <h3 className="text-lg font-bold text-orange-900 dark:text-orange-100 mb-1">
-                ⚠️ Stripe Not Connected
+              <h3 className="mb-1 flex items-center gap-2 text-lg font-bold text-orange-900 dark:text-orange-100">
+                <AlertTriangle className="h-5 w-5" aria-hidden /> Stripe Not Connected
               </h3>
               <p className="text-sm text-orange-800 dark:text-orange-200 mb-3">
                 Connect your Stripe account to enable donations. Payouts will be sent to your account weekly.
@@ -168,7 +169,15 @@ export function AdminDonationSettings({
               disabled={connectingStripe}
               className="px-6 py-2 bg-orange-600 hover:bg-orange-700 dark:bg-orange-500 dark:hover:bg-orange-600 text-white rounded-lg font-semibold transition-all whitespace-nowrap disabled:opacity-60"
             >
-              {connectingStripe ? '⏳ Connecting...' : '🔗 Connect Stripe'}
+              {connectingStripe ? (
+                <span className="inline-flex items-center gap-1.5">
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Connecting...
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5">
+                  <Link2 className="h-4 w-4" aria-hidden /> Connect Stripe
+                </span>
+              )}
             </motion.button>
           </div>
         </motion.div>
@@ -217,9 +226,9 @@ export function AdminDonationSettings({
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="mt-3 text-xs text-zinc-600 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-800 p-2 rounded"
+            className="mt-3 flex items-center gap-1.5 text-xs text-zinc-600 dark:text-zinc-400 bg-zinc-50 dark:bg-zinc-800 p-2 rounded"
           >
-            💡 Connect Stripe to enable donations
+            <Lightbulb className="h-3.5 w-3.5 shrink-0" aria-hidden /> Connect Stripe to enable donations
           </motion.div>
         )}
       </motion.div>
@@ -282,7 +291,15 @@ export function AdminDonationSettings({
                             : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
                         }`}
                       >
-                        {campaign.enabled ? '🟢 Active' : '⚫ Disabled'}
+                        <span className="inline-flex items-center gap-1">
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              campaign.enabled ? 'bg-emerald-500' : 'bg-zinc-400'
+                            }`}
+                            aria-hidden
+                          />
+                          {campaign.enabled ? 'Active' : 'Disabled'}
+                        </span>
                       </span>
                     </div>
 
@@ -370,8 +387,16 @@ export function AdminDonationSettings({
                   <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-400">
                     Recurring
                   </p>
-                  <p className="text-sm text-zinc-700 dark:text-zinc-300 mt-1">
-                    {selectedCampaign.recurringEnabled ? '✅ Enabled' : '❌ Disabled'}
+                  <p className="mt-1 flex items-center gap-1 text-sm text-zinc-700 dark:text-zinc-300">
+                    {selectedCampaign.recurringEnabled ? (
+                      <>
+                        <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden /> Enabled
+                      </>
+                    ) : (
+                      <>
+                        <XCircle className="h-4 w-4 text-zinc-400" aria-hidden /> Disabled
+                      </>
+                    )}
                   </p>
                 </div>
               </div>
@@ -382,9 +407,9 @@ export function AdminDonationSettings({
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => setShowDeleteConfirm(selectedCampaign.id)}
-                  className="flex-1 px-3 py-2 bg-red-600 hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-600 text-white rounded-lg text-sm font-semibold transition-all"
+                  className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-red-600 hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-600 text-white rounded-lg text-sm font-semibold transition-all"
                 >
-                  🗑️ Delete
+                  <Trash2 className="h-4 w-4" aria-hidden /> Delete
                 </motion.button>
               </div>
             </div>
@@ -471,9 +496,17 @@ export function AdminDonationSettings({
                 whileTap={{ scale: 0.98 }}
                 onClick={handleCreateCampaign}
                 disabled={saving}
-                className="flex-1 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white rounded-lg font-semibold transition-all disabled:opacity-60"
+                className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white rounded-lg font-semibold transition-all disabled:opacity-60"
               >
-                {saving ? '⏳ Creating...' : '✅ Create'}
+                {saving ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Creating...
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 className="h-4 w-4" aria-hidden /> Create
+                  </>
+                )}
               </motion.button>
             </div>
           </motion.div>
@@ -520,9 +553,17 @@ export function AdminDonationSettings({
                 whileTap={{ scale: 0.98 }}
                 onClick={() => handleDeleteCampaign(showDeleteConfirm)}
                 disabled={saving}
-                className="flex-1 px-4 py-2 bg-red-600 hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-600 text-white rounded-lg font-semibold transition-all disabled:opacity-60"
+                className="flex-1 flex items-center justify-center gap-1.5 px-4 py-2 bg-red-600 hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-600 text-white rounded-lg font-semibold transition-all disabled:opacity-60"
               >
-                {saving ? '⏳ Deleting...' : '✅ Delete'}
+                {saving ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Deleting...
+                  </>
+                ) : (
+                  <>
+                    <Trash2 className="h-4 w-4" aria-hidden /> Delete
+                  </>
+                )}
               </motion.button>
             </div>
           </motion.div>
