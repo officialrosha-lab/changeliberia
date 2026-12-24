@@ -32,8 +32,8 @@ export default function PrivacyPolicyPage() {
         <section>
           <p>
             Change Liberia (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) operates{' '}
-            <strong>changeliberia.org</strong>, a civic petition platform dedicated to empowering Liberians to raise
-            issues, gather trusted community support, and drive real change. This Privacy Policy explains what
+            <strong>changeliberia.org</strong>, a civic petition platform where Liberians raise issues, gather
+            verified community support, and push for real change. This Privacy Policy explains what
             personal information we collect, why we collect it, how we use and protect it, and the rights you have
             over your information.
           </p>

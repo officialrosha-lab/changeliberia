@@ -215,7 +215,7 @@ export default function CollectSignaturesPage() {
                 From there, you can track the submission&apos;s status right on your petition&apos;s government panel — submitted, acknowledged, under review, approved, or rejected — and download a PDF report or signature CSV to back up your case when you present it.
               </p>
               <p>
-                Either way, you&apos;ve created a public, verifiable record that real people organized around this issue and acted on it — something no single person could do alone.
+                Either way, you&apos;ve created a public, verifiable record that real people organized around this issue and acted on it.
               </p>
             </div>
           </div>
@@ -227,7 +227,7 @@ export default function CollectSignaturesPage() {
             Ready to make your voice count?
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-base text-emerald-100">
-            Every change starts with one person who cared enough to start. Your petition could be the one that moves Liberia forward.
+            Someone has to go first. Your petition could be the one that moves Liberia forward.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
