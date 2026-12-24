@@ -1,7 +1,21 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Target, Trophy, Zap } from 'lucide-react';
+import {
+  CheckCircle2,
+  Target,
+  Trophy,
+  Zap,
+  Rocket,
+  Star,
+  Flame,
+  Gem,
+  Crown,
+  Sparkles,
+  PartyPopper,
+  Landmark,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { apiGet } from '../lib/api';
 import { useAuthStore } from '../lib/store';
 
@@ -71,14 +85,14 @@ export const PetitionMilestones: React.FC<PetitionMilestonesProps> = ({
 
   const nextMilestone = getNextMilestone();
 
-  const getMilestoneIcon = (target: number) => {
-    if (target === 10) return '🚀';
-    if (target === 50) return '⭐';
-    if (target === 100) return '🔥';
-    if (target === 500) return '💎';
-    if (target === 1000) return '🏆';
-    if (target === 5000) return '👑';
-    return '✨';
+  const getMilestoneIcon = (target: number): LucideIcon => {
+    if (target === 10) return Rocket;
+    if (target === 50) return Star;
+    if (target === 100) return Flame;
+    if (target === 500) return Gem;
+    if (target === 1000) return Trophy;
+    if (target === 5000) return Crown;
+    return Sparkles;
   };
 
   return (
@@ -100,7 +114,10 @@ export const PetitionMilestones: React.FC<PetitionMilestonesProps> = ({
         <div className="flex items-center gap-2 text-sm text-gray-600 mb-3 dark:text-neutral-300">
           <Zap className="w-4 h-4" />
           {currentSignatures >= goal ? (
-            <span className="text-green-600 font-semibold dark:text-green-400">🎉 Goal reached!</span>
+            <span className="flex items-center gap-1 text-green-600 font-semibold dark:text-green-400">
+              <PartyPopper className="w-4 h-4" aria-hidden />
+              Goal reached!
+            </span>
           ) : (
             <span>{goal - currentSignatures} more needed</span>
           )}
@@ -126,6 +143,7 @@ export const PetitionMilestones: React.FC<PetitionMilestonesProps> = ({
             const achieved = currentSignatures >= threshold;
             const isCurrent = currentSignatures < threshold && currentSignatures >= threshold / 2;
             const milestone = milestones.find((m) => m.targetValue === threshold);
+            const MilestoneIcon = getMilestoneIcon(threshold);
 
             return (
               <div
@@ -140,7 +158,7 @@ export const PetitionMilestones: React.FC<PetitionMilestonesProps> = ({
               >
                 {/* Icon & Target */}
                 <div className="flex items-center gap-1.5 flex-1 min-w-0">
-                  <span className="shrink-0 text-xl">{getMilestoneIcon(threshold)}</span>
+                  <MilestoneIcon className="shrink-0 w-5 h-5 text-amber-500" aria-hidden />
                   <div className="min-w-0">
                     <p className="font-semibold text-gray-900 dark:text-white">
                       {threshold.toLocaleString()} Signatures
@@ -151,8 +169,9 @@ export const PetitionMilestones: React.FC<PetitionMilestonesProps> = ({
                       </p>
                     )}
                     {achieved && milestone?.achievedAt && (
-                      <p className="text-xs text-green-600 dark:text-green-400">
-                        ✓ Achieved{' '}
+                      <p className="flex items-center gap-1 text-xs text-green-600 dark:text-green-400">
+                        <CheckCircle2 className="w-3.5 h-3.5" aria-hidden />
+                        Achieved{' '}
                         {new Date(milestone.achievedAt).toLocaleDateString()}
                       </p>
                     )}
@@ -197,7 +216,7 @@ export const PetitionMilestones: React.FC<PetitionMilestonesProps> = ({
       {currentSignatures >= 1000 && isCreatorOrAdmin && (
         <div className="mt-4 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200 dark:from-green-950/30 dark:to-emerald-950/30 dark:border-green-800">
           <div className="flex items-start gap-3">
-            <span className="text-2xl">🏛️</span>
+            <Landmark className="w-6 h-6 text-green-700 dark:text-green-400" aria-hidden />
             <div>
               <p className="font-semibold text-green-900 dark:text-green-200">Government Ready</p>
               <p className="text-sm text-green-700 dark:text-green-400">

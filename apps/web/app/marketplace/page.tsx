@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Building2, BarChart3, Ticket, Plug, Wrench } from 'lucide-react';
 import { getApiBase } from '../../lib/api';
 import { SiteFooter } from '../../components/site-footer';
 import { Card } from '../../components/ui/card';
@@ -21,31 +22,31 @@ type FeaturedPetition = {
 const PRODUCTS = [
   {
     href: '/sponsorships',
-    icon: '🏢',
+    Icon: Building2,
     title: 'Sponsorships',
     description: 'Put your organization’s name behind civic accountability with a listed sponsorship package.',
   },
   {
     href: '/research',
-    icon: '📊',
+    Icon: BarChart3,
     title: 'Research products',
     description: 'Data reports and analysis products built from platform-wide petition and civic engagement trends.',
   },
   {
     href: '/events',
-    icon: '🎟️',
+    Icon: Ticket,
     title: 'Events',
     description: 'Workshops, briefings, and convenings — some free, some ticketed.',
   },
   {
     href: '/developers',
-    icon: '🔌',
+    Icon: Plug,
     title: 'API access',
     description: 'Programmatic access to platform data for newsrooms, researchers, and civic-tech developers.',
   },
   {
     href: '/studio',
-    icon: '🛠️',
+    Icon: Wrench,
     title: 'Change Liberia Studio',
     description: 'Request professional services — campaign strategy, data work, or custom civic tooling.',
   },
@@ -103,7 +104,9 @@ export default async function MarketplacePage() {
                   rounded="2xl"
                   className="h-full p-6 transition-shadow hover:shadow-md"
                 >
-                  <span className="text-3xl">{p.icon}</span>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400">
+                    <p.Icon className="h-6 w-6" aria-hidden />
+                  </span>
                   <h2 className="mt-3 text-lg font-bold text-zinc-900 dark:text-white">{p.title}</h2>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-neutral-400">
                     {p.description}

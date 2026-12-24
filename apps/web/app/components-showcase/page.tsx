@@ -89,7 +89,7 @@ export default function ComponentShowcase() {
             <div className="p-6 bg-zinc-50 dark:bg-zinc-900 rounded-lg border border-zinc-200 dark:border-zinc-800">
               <h3 className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-4">Custom Empty State</h3>
               <EmptyState
-                icon={Zap}
+                icon={<Zap />}
                 title="Feature Coming Soon"
                 description="This feature is under development. Check back soon for updates!"
               />

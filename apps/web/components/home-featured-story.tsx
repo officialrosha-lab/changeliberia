@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { Flame, PenLine } from 'lucide-react';
 import { FadeInOnScroll } from './scroll-animations';
 import { Card } from './ui/card';
 
@@ -16,8 +17,9 @@ export function HomeFeaturedStory({ petition }: { petition: Petition }) {
     <FadeInOnScroll>
       <section className="bg-zinc-50 dark:bg-neutral-900 section-spacing">
         <div className="mx-auto max-w-6xl px-4">
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-neutral-500">
-            🔥 Trending campaign
+          <p className="mb-5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500 dark:text-neutral-500">
+            <Flame className="h-3.5 w-3.5" aria-hidden />
+            Trending campaign
           </p>
 
           <Card rounded="3xl" className="overflow-hidden shadow-sm md:flex">
@@ -38,10 +40,12 @@ export function HomeFeaturedStory({ petition }: { petition: Petition }) {
             <div className="flex flex-col justify-center p-6 md:p-8 lg:p-10">
               <div className="flex flex-wrap gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                  🟢 Active
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
+                  Active
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-800 dark:bg-blue-950 dark:text-blue-300">
-                  ✎ {petition.signaturesCount.toLocaleString()} signatures
+                  <PenLine className="h-3 w-3" aria-hidden />
+                  {petition.signaturesCount.toLocaleString()} signatures
                 </span>
               </div>
 

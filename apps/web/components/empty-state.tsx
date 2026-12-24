@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import { FileText, PenLine, CheckCircle2, BarChart3, Search } from 'lucide-react';
 
 interface EmptyStateProps {
   icon: React.ReactNode;
@@ -31,7 +32,7 @@ export function EmptyState({
       {illustration ? (
         <div className="mb-6 opacity-80">{illustration}</div>
       ) : (
-        <div className="mb-6 text-4xl md:text-5xl opacity-50">{icon}</div>
+        <div className="mb-6 opacity-50 [&_svg]:h-12 [&_svg]:w-12 md:[&_svg]:h-14 md:[&_svg]:w-14">{icon}</div>
       )}
 
       <h3 className="text-lg md:text-xl font-semibold text-zinc-900 dark:text-zinc-50 mb-2">
@@ -69,7 +70,7 @@ export function EmptyState({
 export function EmptyStatePetitions() {
   return (
     <EmptyState
-      icon="📝"
+      icon={<FileText />}
       title="Nothing here yet"
       description="No petitions match right now. Try a different filter, or see everything that's currently active."
       action={{
@@ -83,7 +84,7 @@ export function EmptyStatePetitions() {
 export function EmptyStateUserPetitions() {
   return (
     <EmptyState
-      icon="✍️"
+      icon={<PenLine />}
       title="You haven't started one yet"
       description="Got something that needs fixing in your community? Put it into words — it takes about three minutes."
       action={{
@@ -97,7 +98,7 @@ export function EmptyStateUserPetitions() {
 export function EmptyStateSignatures() {
   return (
     <EmptyState
-      icon="✓"
+      icon={<CheckCircle2 />}
       title="No one's signed yet"
       description="Be the first — your signature is what gets this one moving."
       action={{
@@ -111,7 +112,7 @@ export function EmptyStateSignatures() {
 export function EmptyStateDashboard() {
   return (
     <EmptyState
-      icon="📊"
+      icon={<BarChart3 />}
       title="Your dashboard is empty for now"
       description="Start a petition on something you care about, or sign one that's already gathering support."
       action={{
@@ -125,7 +126,7 @@ export function EmptyStateDashboard() {
 export function EmptyStateSearch({ query }: { query: string }) {
   return (
     <EmptyState
-      icon="🔍"
+      icon={<Search />}
       title="Nothing matched that search"
       description={`We couldn't find any petitions matching "${query}". Try different words, or browse what's popular right now.`}
       action={{

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, FormEvent } from 'react';
+import { CheckCircle2 } from 'lucide-react';
 import { apiPost } from '../lib/api';
 import { useCounties } from '../lib/use-counties';
 
@@ -124,7 +125,7 @@ export function AmbassadorApplicationForm() {
     return (
       <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-6 dark:border-emerald-900/40 dark:bg-emerald-950/20">
         <div className="text-center">
-          <p className="text-3xl">✅</p>
+          <CheckCircle2 className="mx-auto h-9 w-9 text-emerald-600 dark:text-emerald-400" aria-hidden />
           <h3 className="mt-3 text-lg font-semibold text-emerald-700 dark:text-emerald-300">
             Application Received!
           </h3>

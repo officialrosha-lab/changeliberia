@@ -3,6 +3,7 @@
 import { Turnstile } from '@marsidev/react-turnstile';
 import { FormEvent, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { Bell, BellOff, Check, Handshake, CheckCircle2 } from 'lucide-react';
 import { io } from 'socket.io-client';
 import { apiGet, apiPost, apiDelete } from '../../../lib/api';
 import { useAuthStore } from '../../../lib/store';
@@ -415,7 +416,17 @@ export function SignForm({
                       : 'border-zinc-200 bg-white text-zinc-600 hover:border-emerald-300 hover:text-emerald-700 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-300'
                   }`}
                 >
-                  {followLoading ? '…' : following ? '🔔 Following' : '🔕 Follow'}
+                  {followLoading ? (
+                    '…'
+                  ) : following ? (
+                    <span className="inline-flex items-center gap-1">
+                      <Bell className="h-4 w-4" aria-hidden /> Following
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1">
+                      <BellOff className="h-4 w-4" aria-hidden /> Follow
+                    </span>
+                  )}
                 </button>
               )}
             </div>
@@ -463,11 +474,15 @@ export function SignForm({
                 <div className="mt-3 flex gap-2">
                   <button type="button" onClick={() => answerAffected(true)}
                     className="flex-1 rounded-full bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700">
-                    ✅ Yes
+                    <span className="inline-flex items-center justify-center gap-1.5">
+                      <Check className="h-4 w-4" aria-hidden /> Yes
+                    </span>
                   </button>
                   <button type="button" onClick={() => answerAffected(false)}
                     className="flex-1 rounded-full border border-zinc-300 px-4 py-2.5 text-sm font-semibold text-zinc-700 transition hover:bg-zinc-50 dark:border-neutral-500 dark:text-neutral-200">
-                    🤝 No, supporting
+                    <span className="inline-flex items-center justify-center gap-1.5">
+                      <Handshake className="h-4 w-4" aria-hidden /> No, supporting
+                    </span>
                   </button>
                 </div>
                 <button type="button" onClick={() => setLocationStep('none')}
@@ -752,7 +767,15 @@ export function SignForm({
                   }}
                   className="w-full rounded-full bg-emerald-600 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-60 dark:bg-emerald-500 dark:hover:bg-emerald-400"
                 >
-                  {followLoading ? 'Saving…' : following ? 'Already following ✓' : 'Yes, notify me'}
+                  {followLoading ? (
+                    'Saving…'
+                  ) : following ? (
+                    <span className="inline-flex items-center justify-center gap-1.5">
+                      <CheckCircle2 className="h-4 w-4" aria-hidden /> Already following
+                    </span>
+                  ) : (
+                    'Yes, notify me'
+                  )}
                 </button>
                 <button
                   type="button"

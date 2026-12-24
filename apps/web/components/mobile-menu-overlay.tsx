@@ -3,18 +3,31 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { X } from 'lucide-react';
+import {
+  X,
+  Search,
+  Heart,
+  Lightbulb,
+  Handshake,
+  ShoppingBag,
+  BarChart3,
+  Mail,
+  ClipboardList,
+  LogOut,
+  Sun,
+  Moon,
+} from 'lucide-react';
 import { useAuthStore, useMenuStore } from '../lib/store';
 import { useTheme } from '../lib/theme-context';
 import { apiPost } from '../lib/api';
 import { useSystemSettings } from '../lib/use-system-settings';
 
 const EXPLORE_ITEMS = [
-  { href: '/petitions',     icon: '🔍', label: 'Browse causes' },
-  { href: '/#donate',       icon: '💛', label: 'Donate' },
-  { href: '/#how-it-works', icon: '💡', label: 'How it works' },
-  { href: '/membership',    icon: '🤝', label: 'Membership' },
-  { href: '/marketplace',   icon: '🛍️', label: 'Marketplace' },
+  { href: '/petitions',     Icon: Search,      label: 'Browse causes' },
+  { href: '/#donate',       Icon: Heart,       label: 'Donate' },
+  { href: '/#how-it-works', Icon: Lightbulb,   label: 'How it works' },
+  { href: '/membership',    Icon: Handshake,   label: 'Membership' },
+  { href: '/marketplace',   Icon: ShoppingBag, label: 'Marketplace' },
 ];
 
 export function MobileMenuOverlay() {
@@ -81,7 +94,7 @@ export function MobileMenuOverlay() {
           onClick={closeMenu}
           className="flex items-center gap-4 rounded-2xl px-4 py-4 text-base font-semibold text-zinc-800 transition-colors hover:bg-emerald-50 hover:text-emerald-700 dark:text-neutral-100 dark:hover:bg-emerald-950/30 dark:hover:text-emerald-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-emerald-500"
         >
-          <span className="text-xl">📊</span>
+          <BarChart3 className="h-5 w-5" aria-hidden />
           Civic Pulse
         </Link>
 
@@ -92,7 +105,7 @@ export function MobileMenuOverlay() {
               onClick={closeMenu}
               className="flex items-center gap-4 rounded-2xl px-4 py-4 text-base font-semibold text-zinc-800 transition-colors hover:bg-emerald-50 hover:text-emerald-700 dark:text-neutral-100 dark:hover:bg-emerald-950/30 dark:hover:text-emerald-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-emerald-500"
             >
-              <span className="text-xl">✉️</span>
+              <Mail className="h-5 w-5" aria-hidden />
               Messages
             </Link>
             <Link
@@ -100,7 +113,7 @@ export function MobileMenuOverlay() {
               onClick={closeMenu}
               className="flex items-center gap-4 rounded-2xl px-4 py-4 text-base font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:text-neutral-300 dark:hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-emerald-500"
             >
-              <span className="text-xl">📋</span>
+              <ClipboardList className="h-5 w-5" aria-hidden />
               Dashboard
             </Link>
           </>
@@ -119,7 +132,7 @@ export function MobileMenuOverlay() {
               onClick={closeMenu}
               className="flex items-center gap-4 rounded-2xl px-4 py-4 text-base font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:text-neutral-300 dark:hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-emerald-500"
             >
-              <span className="text-xl">{item.icon}</span>
+              <item.Icon className="h-5 w-5" aria-hidden />
               {item.label}
             </Link>
           );
@@ -133,7 +146,7 @@ export function MobileMenuOverlay() {
             onClick={signOut}
             className="flex w-full items-center gap-4 rounded-2xl px-4 py-3 text-base font-medium text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-500"
           >
-            <span className="text-xl">🚪</span>
+            <LogOut className="h-5 w-5" aria-hidden />
             Log out
           </button>
         ) : (
@@ -159,7 +172,7 @@ export function MobileMenuOverlay() {
           onClick={() => { toggleTheme(); closeMenu(); }}
           className="flex w-full items-center gap-4 rounded-2xl px-4 py-3 text-sm font-medium text-zinc-500 transition-colors hover:bg-zinc-50 dark:text-neutral-400 dark:hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-emerald-500"
         >
-          <span className="text-xl">{isDark ? '☀️' : '🌙'}</span>
+          {isDark ? <Sun className="h-5 w-5" aria-hidden /> : <Moon className="h-5 w-5" aria-hidden />}
           {isDark ? 'Switch to light mode' : 'Switch to dark mode'}
         </button>
       </div>

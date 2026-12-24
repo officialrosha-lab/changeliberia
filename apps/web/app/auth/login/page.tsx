@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { ClipboardList, Megaphone, ShieldCheck } from 'lucide-react';
 import { EmailLoginForm } from './email-login-form';
 import { GoogleAuthButton } from '../../../components/google-auth-button';
 import { Card } from '../../../components/ui/card';
@@ -52,13 +53,13 @@ export default function LoginPage() {
               </div>
               <ul className="space-y-4">
                 {[
-                  { icon: '📋', text: 'Manage your petitions and track which ones are pending review.' },
-                  { icon: '📢', text: 'Publish updates to supporters as your campaign grows.' },
-                  { icon: '✅', text: 'Build trust with location and ID verification.' },
+                  { Icon: ClipboardList, text: 'Manage your petitions and track which ones are pending review.' },
+                  { Icon: Megaphone, text: 'Publish updates to supporters as your campaign grows.' },
+                  { Icon: ShieldCheck, text: 'Build trust with location and ID verification.' },
                 ].map((item) => (
                   <li key={item.text} className="flex items-start gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-base backdrop-blur-sm">
-                      {item.icon}
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm">
+                      <item.Icon className="h-5 w-5" aria-hidden />
                     </span>
                     <p className="text-sm leading-relaxed text-emerald-100 pt-1.5">
                       {item.text}

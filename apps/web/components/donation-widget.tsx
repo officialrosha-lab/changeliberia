@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Gift, Calendar, CreditCard, XCircle, Loader2, Smartphone, Lock, Heart } from 'lucide-react';
 
 interface DonationWidgetProps {
   onDonate?: (
@@ -175,7 +176,11 @@ export function DonationWidget({
                         : 'border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-blue-400'
                     }`}
                   >
-                    {type === 'once' ? '🎁 One-time' : '📅 Monthly'}
+                    {type === 'once' ? (
+                      <span className="inline-flex items-center gap-1"><Gift className="h-3.5 w-3.5" aria-hidden /> One-time</span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1"><Calendar className="h-3.5 w-3.5" aria-hidden /> Monthly</span>
+                    )}
                   </motion.button>
                 ))}
               </div>
@@ -266,8 +271,9 @@ export function DonationWidget({
                 </span>
               </div>
               {frequency === 'monthly' && (
-                <p className="text-xs text-emerald-700 dark:text-emerald-300 mt-2">
-                  💳 Billed monthly to your card on file
+                <p className="flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-300 mt-2">
+                  <CreditCard className="h-3 w-3" aria-hidden />
+                  Billed monthly to your card on file
                 </p>
               )}
             </motion.div>
@@ -279,7 +285,10 @@ export function DonationWidget({
                 animate={{ opacity: 1, y: 0 }}
                 className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3"
               >
-                <p className="text-sm text-red-700 dark:text-red-300">❌ {error}</p>
+                <p className="flex items-center gap-1 text-sm text-red-700 dark:text-red-300">
+                  <XCircle className="h-4 w-4" aria-hidden />
+                  {error}
+                </p>
               </motion.div>
             )}
 
@@ -308,9 +317,11 @@ export function DonationWidget({
                 className="flex-1 px-4 py-3 bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white rounded-lg font-semibold transition-all disabled:opacity-60"
               >
                 {loading ? (
-                  <>⏳ Processing...</>
+                  <span className="inline-flex items-center gap-1.5"><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Processing...</span>
+                ) : paymentMethod === 'MOBILE_MONEY' ? (
+                  <span className="inline-flex items-center gap-1.5"><Smartphone className="h-4 w-4" aria-hidden /> Send MoMo Request</span>
                 ) : (
-                  <>{paymentMethod === 'MOBILE_MONEY' ? '📱 Send MoMo Request' : `💳 Donate $${finalAmount}`}</>
+                  <span className="inline-flex items-center gap-1.5"><CreditCard className="h-4 w-4" aria-hidden /> Donate ${finalAmount}</span>
                 )}
               </motion.button>
             </div>
@@ -322,8 +333,9 @@ export function DonationWidget({
               transition={{ delay: 0.2 }}
               className="text-center"
             >
-              <p className="text-xs text-zinc-600 dark:text-zinc-400">
-                🔒 Secured by Stripe • No spam
+              <p className="flex items-center justify-center gap-1 text-xs text-zinc-600 dark:text-zinc-400">
+                <Lock className="h-3 w-3" aria-hidden />
+                Secured by Stripe • No spam
               </p>
             </motion.div>
           </motion.div>
@@ -336,9 +348,10 @@ export function DonationWidget({
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           onClick={() => setShowForm(true)}
-          className="w-full px-6 py-4 bg-gradient-to-r from-emerald-600 to-emerald-700 dark:from-emerald-500 dark:to-emerald-600 hover:from-emerald-700 hover:to-emerald-800 dark:hover:from-emerald-600 dark:hover:to-emerald-700 text-white rounded-lg font-bold text-lg transition-all shadow-lg"
+          className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-emerald-600 to-emerald-700 dark:from-emerald-500 dark:to-emerald-600 hover:from-emerald-700 hover:to-emerald-800 dark:hover:from-emerald-600 dark:hover:to-emerald-700 text-white rounded-lg font-bold text-lg transition-all shadow-lg"
         >
-          💝 Make a Donation
+          <Heart className="h-5 w-5" aria-hidden />
+          Make a Donation
         </motion.button>
       )}
     </motion.div>

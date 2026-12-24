@@ -2,7 +2,25 @@
 
 import { useRouter, useSearchParams } from 'next/navigation';
 import { FormEvent, useState, useRef, ChangeEvent, useEffect } from 'react';
-import { X } from 'lucide-react';
+import {
+  X,
+  Landmark,
+  Handshake,
+  Megaphone,
+  Home,
+  Map,
+  Flag,
+  HardHat,
+  BookOpen,
+  Stethoscope,
+  Wheat,
+  Scale,
+  GraduationCap,
+  Leaf,
+  Users,
+  Lock,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { apiPatch, apiPost, apiPostFormData } from '../../lib/api';
 import { useCounties } from '../../lib/use-counties';
 import { useAuthStore, type AuthUser } from '../../lib/store';
@@ -73,31 +91,31 @@ type PetitionPayload = {
   counties?: string[];
 };
 
-const PETITION_TYPES = [
-  { value: 'government', label: 'Government action', icon: '🏛️', hint: 'Requesting a law, policy, or official response' },
-  { value: 'ngo', label: 'NGO partnership', icon: '🤝', hint: 'Seeking support or funding from an NGO' },
-  { value: 'social', label: 'Social movement', icon: '✊', hint: "Raising awareness — you'll handle distribution" },
-  { value: 'community', label: 'Community campaign', icon: '🏘️', hint: 'Local action at council or neighbourhood level' },
+const PETITION_TYPES: { value: string; label: string; Icon: LucideIcon; hint: string }[] = [
+  { value: 'government', label: 'Government action', Icon: Landmark, hint: 'Requesting a law, policy, or official response' },
+  { value: 'ngo', label: 'NGO partnership', Icon: Handshake, hint: 'Seeking support or funding from an NGO' },
+  { value: 'social', label: 'Social movement', Icon: Megaphone, hint: "Raising awareness — you'll handle distribution" },
+  { value: 'community', label: 'Community campaign', Icon: Home, hint: 'Local action at council or neighbourhood level' },
 ];
 
 const IMPACT_SCOPES = [
-  { value: 'COMMUNITY', label: 'Community', icon: '🏘', hint: 'A specific town/neighborhood is directly affected' },
-  { value: 'DISTRICT', label: 'District', icon: '🏛', hint: 'An entire district is directly affected' },
-  { value: 'COUNTY', label: 'County', icon: '🌍', hint: 'An entire county is directly affected' },
-  { value: 'MULTI_COUNTY', label: 'Multi-County', icon: '🗺', hint: 'Several counties are directly affected' },
-  { value: 'NATIONAL', label: 'National', icon: '🇱🇷', hint: 'Every Liberian is considered directly affected' },
+  { value: 'COMMUNITY', label: 'Community', Icon: Home, hint: 'A specific town/neighborhood is directly affected' },
+  { value: 'DISTRICT', label: 'District', Icon: Landmark, hint: 'An entire district is directly affected' },
+  { value: 'COUNTY', label: 'County', Icon: Map, hint: 'An entire county is directly affected' },
+  { value: 'MULTI_COUNTY', label: 'Multi-County', Icon: Map, hint: 'Several counties are directly affected' },
+  { value: 'NATIONAL', label: 'National', Icon: Flag, hint: 'Every Liberian is considered directly affected' },
 ] as const;
 
-const CATEGORIES = [
-  { id: 'infrastructure', label: '🏗️ Infrastructure' },
-  { id: 'education', label: '📚 Education' },
-  { id: 'health', label: '🏥 Health' },
-  { id: 'agriculture', label: '🌾 Agriculture' },
-  { id: 'governance', label: '⚖️ Governance' },
-  { id: 'youth', label: '🎓 Youth & Jobs' },
-  { id: 'environment', label: '🌿 Environment' },
-  { id: 'women', label: '👩 Women & Gender' },
-  { id: 'human-rights', label: '✊ Human Rights' },
+const CATEGORIES: { id: string; label: string; Icon: LucideIcon }[] = [
+  { id: 'infrastructure', label: 'Infrastructure', Icon: HardHat },
+  { id: 'education', label: 'Education', Icon: BookOpen },
+  { id: 'health', label: 'Health', Icon: Stethoscope },
+  { id: 'agriculture', label: 'Agriculture', Icon: Wheat },
+  { id: 'governance', label: 'Governance', Icon: Scale },
+  { id: 'youth', label: 'Youth & Jobs', Icon: GraduationCap },
+  { id: 'environment', label: 'Environment', Icon: Leaf },
+  { id: 'women', label: 'Women & Gender', Icon: Users },
+  { id: 'human-rights', label: 'Human Rights', Icon: Megaphone },
 ];
 
 const STEPS = [
@@ -722,7 +740,7 @@ export function CreatePetitionForm() {
                   Petition type <span className="font-normal text-zinc-500">(optional)</span>
                 </p>
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  {PETITION_TYPES.map(({ value, label, icon, hint }) => (
+                  {PETITION_TYPES.map(({ value, label, Icon, hint }) => (
                     <button key={value} type="button"
                       onClick={() => setSelectedPetitionType(selectedPetitionType === value ? null : value)}
                       className={`flex flex-col items-start rounded-2xl border p-3 text-left transition-all active:scale-95 ${
@@ -731,7 +749,7 @@ export function CreatePetitionForm() {
                           : 'border-zinc-200 bg-white hover:border-zinc-300 dark:border-neutral-700 dark:bg-neutral-800'
                       }`}
                     >
-                      <span className="text-xl">{icon}</span>
+                      <Icon className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden />
                       <span className={`mt-1.5 text-xs font-semibold leading-tight ${selectedPetitionType === value ? 'text-emerald-800 dark:text-emerald-300' : 'text-zinc-800 dark:text-neutral-200'}`}>{label}</span>
                       <span className="mt-1 text-[10px] leading-snug text-zinc-500 dark:text-neutral-500">{hint}</span>
                     </button>
@@ -754,14 +772,15 @@ export function CreatePetitionForm() {
               <div className="mt-4">
                 <p className="text-sm font-semibold text-zinc-800 dark:text-neutral-200">Categories</p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {CATEGORIES.map(({ id, label }) => (
+                  {CATEGORIES.map(({ id, label, Icon }) => (
                     <button key={id} type="button" onClick={() => toggleCategory(id)}
-                      className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-all active:scale-95 ${
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-all active:scale-95 ${
                         selectedCategories.includes(id)
                           ? 'border-emerald-600 bg-emerald-50 text-emerald-800 shadow-sm dark:border-emerald-500 dark:bg-emerald-950 dark:text-emerald-300'
                           : 'border-zinc-300 bg-white text-zinc-700 hover:border-zinc-400 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-300'
                       }`}
                     >
+                      <Icon className="h-3.5 w-3.5" aria-hidden />
                       {label}
                     </button>
                   ))}
@@ -779,7 +798,7 @@ export function CreatePetitionForm() {
                   This defines the geographic area directly affected and helps us classify supporters accurately.
                 </p>
                 <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
-                  {IMPACT_SCOPES.map(({ value, label, icon, hint }) => (
+                  {IMPACT_SCOPES.map(({ value, label, Icon, hint }) => (
                     <button key={value} type="button"
                       onClick={() => setImpactScope(value)}
                       className={`flex flex-col items-start rounded-2xl border p-3 text-left transition-all active:scale-95 ${
@@ -788,7 +807,7 @@ export function CreatePetitionForm() {
                           : 'border-zinc-200 bg-white hover:border-zinc-300 dark:border-neutral-700 dark:bg-neutral-800'
                       }`}
                     >
-                      <span className="text-xl">{icon}</span>
+                      <Icon className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden />
                       <span className={`mt-1.5 text-xs font-semibold leading-tight ${impactScope === value ? 'text-emerald-800 dark:text-emerald-300' : 'text-zinc-800 dark:text-neutral-200'}`}>{label}</span>
                       <span className="mt-1 text-[10px] leading-snug text-zinc-500 dark:text-neutral-500">{hint}</span>
                     </button>
@@ -961,8 +980,8 @@ export function CreatePetitionForm() {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={img.preview} alt={`Additional photo ${i + 1} preview`} className="h-20 w-full object-cover" />
                         <button type="button" onClick={() => removeAdditionalImage(i)}
-                          className="absolute right-1 top-1 rounded-full bg-black/50 px-1.5 py-0.5 text-[10px] text-white hover:bg-black/70">
-                          ✕
+                          className="absolute right-1 top-1 rounded-full bg-black/50 p-0.5 text-white hover:bg-black/70">
+                          <X className="h-3 w-3" aria-hidden />
                         </button>
                       </div>
                     ))}
@@ -1040,8 +1059,9 @@ export function CreatePetitionForm() {
                 )}
               </div>
 
-              <p className="mt-3 text-xs text-zinc-400 dark:text-neutral-500">
-                🔒 All user data is stored securely. We comply with applicable data protection laws and never share identity data with third parties without a lawful order.
+              <p className="mt-3 flex items-start gap-1 text-xs text-zinc-400 dark:text-neutral-500">
+                <Lock className="h-3.5 w-3.5 shrink-0 translate-y-0.5" aria-hidden />
+                All user data is stored securely. We comply with applicable data protection laws and never share identity data with third parties without a lawful order.
               </p>
             </Card>
 

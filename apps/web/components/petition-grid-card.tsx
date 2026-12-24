@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { TrendingUp } from 'lucide-react';
+import { TrendingUp, ClipboardList } from 'lucide-react';
 import { Card } from './ui/card';
 
 type Petition = {
@@ -46,8 +46,8 @@ export function PetitionGridCard({ petition }: PetitionGridCardProps) {
               className="object-cover group-hover:scale-105 transition-transform duration-300"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-white text-4xl opacity-30">
-              📋
+            <div className="w-full h-full flex items-center justify-center text-white opacity-30">
+              <ClipboardList className="h-10 w-10" aria-hidden />
             </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />

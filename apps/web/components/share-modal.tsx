@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Globe2 } from 'lucide-react';
 import { FacebookShareDialog } from './facebook-share-dialog';
 import { useFocusTrap } from '../lib/use-focus-trap';
 
@@ -90,8 +91,9 @@ export function ShareModal({
         </div>
 
         {/* Reach estimate badge */}
-        <div className="mt-3 inline-block rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-          🌐 Estimated reach: {reachEstimate} people
+        <div className="mt-3 inline-flex items-center gap-1 rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+          <Globe2 className="h-3.5 w-3.5" aria-hidden />
+          Estimated reach: {reachEstimate} people
         </div>
 
         {/* Active challenge progress */}

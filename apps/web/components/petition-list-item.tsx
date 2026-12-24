@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { TrendingUp, ArrowRight } from 'lucide-react';
+import { TrendingUp, ArrowRight, ClipboardList } from 'lucide-react';
 import { Card } from './ui/card';
 
 type Petition = {
@@ -44,8 +44,8 @@ export function PetitionListItem({ petition }: PetitionListItemProps) {
               className="object-cover group-hover:scale-105 transition-transform duration-300"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-white text-3xl opacity-30">
-              📋
+            <div className="w-full h-full flex items-center justify-center text-white opacity-30">
+              <ClipboardList className="h-8 w-8" aria-hidden />
             </div>
           )}
         </div>

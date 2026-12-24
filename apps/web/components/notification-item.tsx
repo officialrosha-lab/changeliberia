@@ -1,6 +1,16 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { CheckCircle2, PartyPopper, AlertTriangle, Heart, MessageCircle, Info } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+
+const NOTIFICATION_ICONS: Record<string, LucideIcon> = {
+  SIGNATURE_RECEIVED: CheckCircle2,
+  PETITION_APPROVED: PartyPopper,
+  PETITION_REJECTED: AlertTriangle,
+  DONATION_RECEIVED: Heart,
+  COMMENT_REPLY: MessageCircle,
+};
 
 interface Notification {
   id: string;
@@ -40,22 +50,7 @@ export function NotificationItem({
     }
   };
 
-  const getIcon = () => {
-    switch (notification.type) {
-      case 'SIGNATURE_RECEIVED':
-        return '✓'; // Checkmark
-      case 'PETITION_APPROVED':
-        return '🎉'; // Celebration
-      case 'PETITION_REJECTED':
-        return '⚠️'; // Warning
-      case 'DONATION_RECEIVED':
-        return '💝'; // Gift
-      case 'COMMENT_REPLY':
-        return '💬'; // Chat
-      default:
-        return 'ℹ️'; // Info
-    }
-  };
+  const Icon = NOTIFICATION_ICONS[notification.type] ?? Info;
 
   return (
     <motion.div
@@ -69,8 +64,8 @@ export function NotificationItem({
       }`}
     >
       {/* Icon */}
-      <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-lg ${getIconColor()}`}>
-        {getIcon()}
+      <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${getIconColor()}`}>
+        <Icon className="h-4 w-4" aria-hidden />
       </div>
 
       {/* Content */}

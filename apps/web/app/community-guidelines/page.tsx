@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { CheckCircle2, XCircle } from 'lucide-react';
 import { SiteFooter } from '../../components/site-footer';
 
 export const metadata: Metadata = {
@@ -9,20 +10,20 @@ export const metadata: Metadata = {
 };
 
 const ALLOWED = [
-  { icon: '✅', title: 'Genuine civic grievances', body: 'Petitions about government policy, public services, infrastructure, healthcare, education, environment, corruption, or any legitimate public-interest issue.' },
-  { icon: '✅', title: 'Community and social causes', body: 'Campaigns addressing community safety, cultural preservation, youth welfare, disability rights, women\'s rights, and other civil society concerns.' },
-  { icon: '✅', title: 'Verified, factual claims', body: 'Issues supported by documented evidence, personal testimony, or publicly available facts. You do not need to prove everything upfront — but claims must be made in good faith.' },
-  { icon: '✅', title: 'Constructive criticism of institutions', body: 'Holding government bodies, agencies, and public officials accountable for decisions made in their official capacity. Critique the policy or action, not the person.' },
-  { icon: '✅', title: 'Diaspora participation', body: 'Liberians living abroad may create and sign petitions. Their connection to Liberia is a legitimate basis for civic engagement.' },
+  { title: 'Genuine civic grievances', body: 'Petitions about government policy, public services, infrastructure, healthcare, education, environment, corruption, or any legitimate public-interest issue.' },
+  { title: 'Community and social causes', body: 'Campaigns addressing community safety, cultural preservation, youth welfare, disability rights, women\'s rights, and other civil society concerns.' },
+  { title: 'Verified, factual claims', body: 'Issues supported by documented evidence, personal testimony, or publicly available facts. You do not need to prove everything upfront — but claims must be made in good faith.' },
+  { title: 'Constructive criticism of institutions', body: 'Holding government bodies, agencies, and public officials accountable for decisions made in their official capacity. Critique the policy or action, not the person.' },
+  { title: 'Diaspora participation', body: 'Liberians living abroad may create and sign petitions. Their connection to Liberia is a legitimate basis for civic engagement.' },
 ];
 
 const NOT_ALLOWED = [
-  { icon: '🚫', title: 'Personal attacks and harassment', body: 'Petitions targeting private individuals with hateful, threatening, or defamatory language. Naming public officials for their official actions is permitted; targeting them personally is not.' },
-  { icon: '🚫', title: 'Misinformation and fabricated claims', body: 'Deliberate falsehoods, manipulated documents, or verifiably false statistics presented as fact. We review flagged petitions and remove confirmed misinformation.' },
-  { icon: '🚫', title: 'Spam and duplicate campaigns', body: 'Submitting multiple petitions on the same issue to game signature counts, or submitting empty or nonsensical petitions.' },
-  { icon: '🚫', title: 'Content promoting violence or discrimination', body: 'Any petition that calls for violence, incites ethnic hatred, promotes discrimination based on tribe, religion, gender, disability, or sexual orientation.' },
-  { icon: '🚫', title: 'Commercial and electoral content', body: 'Petitions designed to promote a business, product, or service. Petitions explicitly endorsing or opposing a political party candidate rather than a policy.' },
-  { icon: '🚫', title: 'Private or sensitive information', body: 'Publishing private personal data (phone numbers, home addresses, financial records) of individuals without their consent — even if the subject is a public figure.' },
+  { title: 'Personal attacks and harassment', body: 'Petitions targeting private individuals with hateful, threatening, or defamatory language. Naming public officials for their official actions is permitted; targeting them personally is not.' },
+  { title: 'Misinformation and fabricated claims', body: 'Deliberate falsehoods, manipulated documents, or verifiably false statistics presented as fact. We review flagged petitions and remove confirmed misinformation.' },
+  { title: 'Spam and duplicate campaigns', body: 'Submitting multiple petitions on the same issue to game signature counts, or submitting empty or nonsensical petitions.' },
+  { title: 'Content promoting violence or discrimination', body: 'Any petition that calls for violence, incites ethnic hatred, promotes discrimination based on tribe, religion, gender, disability, or sexual orientation.' },
+  { title: 'Commercial and electoral content', body: 'Petitions designed to promote a business, product, or service. Petitions explicitly endorsing or opposing a political party candidate rather than a policy.' },
+  { title: 'Private or sensitive information', body: 'Publishing private personal data (phone numbers, home addresses, financial records) of individuals without their consent — even if the subject is a public figure.' },
 ];
 
 const STANDARDS = [
@@ -83,7 +84,7 @@ export default function CommunityGuidelinesPage() {
                   key={item.title}
                   className="rounded-2xl border border-emerald-100 bg-white p-5 dark:border-emerald-900/50 dark:bg-neutral-800"
                 >
-                  <span className="text-xl">{item.icon}</span>
+                  <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden />
                   <h3 className="mt-3 text-sm font-bold text-zinc-900 dark:text-neutral-50">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-neutral-400">{item.body}</p>
                 </div>
@@ -103,7 +104,7 @@ export default function CommunityGuidelinesPage() {
                   key={item.title}
                   className="rounded-2xl border border-red-100 bg-red-50/50 p-5 dark:border-red-900/30 dark:bg-neutral-800"
                 >
-                  <span className="text-xl">{item.icon}</span>
+                  <XCircle className="h-5 w-5 text-red-500 dark:text-red-400" aria-hidden />
                   <h3 className="mt-3 text-sm font-bold text-zinc-900 dark:text-neutral-50">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-neutral-400">{item.body}</p>
                 </div>

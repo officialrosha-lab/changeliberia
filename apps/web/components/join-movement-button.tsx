@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { CheckCircle2 } from 'lucide-react';
 import { apiGet, apiPost } from '../lib/api';
 
 const SESSION_KEY = 'cl_session_id';
@@ -184,8 +185,8 @@ export function JoinMovementButton() {
           onClick={overlayClick(() => setPhase('done'))}
         >
           <div className="w-full max-w-sm rounded-3xl bg-white p-7 shadow-2xl dark:bg-neutral-900">
-            <div className="mb-1 flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-xl dark:bg-emerald-950">
-              ✅
+            <div className="mb-1 flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">
+              <CheckCircle2 className="h-5 w-5" aria-hidden />
             </div>
             <h2 className="mt-3 text-lg font-extrabold text-zinc-900 dark:text-white">
               Stay updated?
@@ -238,7 +239,8 @@ export function JoinMovementButton() {
       {/* Inline button — stays in the header DOM */}
       {phase === 'done' ? (
         <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-          ✓ Joined
+          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
+          Joined
           {count !== null && (
             <span className="text-emerald-500 dark:text-emerald-400">
               · {count.toLocaleString()}

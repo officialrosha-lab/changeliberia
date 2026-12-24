@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { CheckCircle2, MessageCircle, Target, Trophy, Heart, Settings, Sparkles } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 
 export type NotificationType =
   | 'signature'
@@ -36,36 +38,36 @@ interface NotificationsDashboardProps {
   isLoading?: boolean;
 }
 
-const notificationColors: Record<NotificationType, { bg: string; border: string; icon: string }> = {
+const notificationColors: Record<NotificationType, { bg: string; border: string; icon: LucideIcon }> = {
   signature: {
     bg: 'bg-emerald-50 dark:bg-emerald-950/30',
     border: 'border-emerald-200 dark:border-emerald-900',
-    icon: '✓',
+    icon: CheckCircle2,
   },
   comment: {
     bg: 'bg-blue-50 dark:bg-blue-950/30',
     border: 'border-blue-200 dark:border-blue-900',
-    icon: '💬',
+    icon: MessageCircle,
   },
   milestone: {
     bg: 'bg-purple-50 dark:bg-purple-950/30',
     border: 'border-purple-200 dark:border-purple-900',
-    icon: '🎯',
+    icon: Target,
   },
   achievement: {
     bg: 'bg-yellow-50 dark:bg-yellow-950/30',
     border: 'border-yellow-200 dark:border-yellow-900',
-    icon: '🏆',
+    icon: Trophy,
   },
   donation: {
     bg: 'bg-pink-50 dark:bg-pink-950/30',
     border: 'border-pink-200 dark:border-pink-900',
-    icon: '💝',
+    icon: Heart,
   },
   system: {
     bg: 'bg-zinc-50 dark:bg-zinc-900',
     border: 'border-zinc-200 dark:border-zinc-800',
-    icon: '⚙️',
+    icon: Settings,
   },
 };
 
@@ -249,9 +251,16 @@ export function NotificationsDashboard({
                       initial={{ scale: 0, rotate: -90 }}
                       animate={{ scale: 1, rotate: 0 }}
                       transition={{ delay: index * 0.05 + 0.1 }}
-                      className="text-2xl flex-shrink-0"
+                      className="flex-shrink-0"
                     >
-                      {notification.icon || notificationColors[notification.type].icon}
+                      {notification.icon ? (
+                        notification.icon
+                      ) : (
+                        (() => {
+                          const Icon = notificationColors[notification.type].icon;
+                          return <Icon className="h-6 w-6" aria-hidden />;
+                        })()
+                      )}
                     </motion.div>
 
                     {/* Content */}
@@ -327,9 +336,9 @@ export function NotificationsDashboard({
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
-              className="text-4xl mb-4"
+              className="mb-4 flex justify-center"
             >
-              ✨
+              <Sparkles className="h-10 w-10 text-zinc-300 dark:text-zinc-600" aria-hidden />
             </motion.div>
             <p className="text-zinc-500 dark:text-zinc-400">
               {filterType === 'all'

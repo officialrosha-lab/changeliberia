@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Grid3x3, List, ChevronDown } from 'lucide-react';
+import { Grid3x3, List, ChevronDown, Search, Flame } from 'lucide-react';
 import { SearchBar, type SearchFilters } from './search-bar';
 import { PetitionGridCard } from './petition-grid-card';
 import { PetitionListItem } from './petition-list-item';
@@ -227,7 +227,7 @@ export function PetitionDiscoveryClient({ data }: PetitionDiscoveryClientProps) 
       <div className="mx-auto max-w-6xl px-4 py-6 md:py-10">
         {totalResults === 0 ? (
           <EmptyState
-            icon="🔍"
+            icon={<Search />}
             title="No petitions found"
             description="Try adjusting your search filters or browse all petitions to find causes you care about."
             action={{ label: 'Clear filters', onClick: handleClear }}
@@ -243,7 +243,8 @@ export function PetitionDiscoveryClient({ data }: PetitionDiscoveryClientProps) 
               >
                 <div className="mb-4">
                   <h2 className="text-2xl font-bold text-zinc-900 dark:text-white flex items-center gap-2">
-                    🔥 Trending Now
+                    <Flame className="h-6 w-6 text-orange-500" aria-hidden />
+                    Trending Now
                   </h2>
                   <p className="text-sm text-zinc-500 dark:text-neutral-400 mt-1">
                     Petitions gaining momentum this week

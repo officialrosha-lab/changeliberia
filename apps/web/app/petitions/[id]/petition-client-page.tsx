@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
+import { PenLine } from 'lucide-react';
 import { PetitionGovernmentPanel } from '../../../components/petition-government';
 import { PetitionPromotePanel } from '../../../components/petition-promote-panel';
 import { OfficialResponseTimeline } from '../../../components/official-response-timeline';
@@ -153,10 +154,10 @@ export function PetitionClientPage({ id }: { id: string }) {
             <Card rounded="3xl" className="p-6 shadow-sm md:p-8">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                  🟢 Active campaign
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden /> Active campaign
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-                  ✎ {petition.signaturesCount.toLocaleString()} signatures
+                  <PenLine className="h-3.5 w-3.5" aria-hidden /> {petition.signaturesCount.toLocaleString()} signatures
                 </span>
               </div>
 

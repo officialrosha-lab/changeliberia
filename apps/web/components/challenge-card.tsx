@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { CheckCircle2 } from 'lucide-react';
 
 type ChallengeData = {
   challengeId: string;
@@ -187,7 +188,7 @@ export function ChallengeCard({
 
                 {c.completed ? (
                   <div className="mt-2 flex items-center gap-2 text-xs font-semibold text-green-700 dark:text-green-400">
-                    ✓ Completed
+                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Completed
                     {c.earnedBonus > 1 && (
                       <span className="bg-green-200 px-2 py-0.5 rounded dark:bg-green-900 dark:text-green-200">
                         +{(c.earnedBonus - 1) * 100}% Trust Bonus

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { PartyPopper, Gift, Calendar, CheckCircle2, Copy, Megaphone, Lock } from 'lucide-react';
 import { useFocusTrap } from '../lib/use-focus-trap';
 
 interface DonationSuccessModalProps {
@@ -86,9 +87,9 @@ export function DonationSuccessModal({
                 <motion.div
                   animate={{ rotate: 360 }}
                   transition={{ duration: 0.6, delay: 0.1 }}
-                  className="text-4xl"
+                  className="text-emerald-600 dark:text-emerald-400"
                 >
-                  🎉
+                  <PartyPopper className="h-10 w-10" aria-hidden />
                 </motion.div>
               </div>
 
@@ -117,8 +118,12 @@ export function DonationSuccessModal({
 
                 <div className="border-t border-emerald-200 dark:border-emerald-700 pt-4 flex items-center justify-between">
                   <span className="text-sm text-zinc-700 dark:text-zinc-300">Type</span>
-                  <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                    {donationType === 'once' ? '🎁 One-time' : '📅 Monthly'}
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    {donationType === 'once' ? (
+                      <><Gift className="h-3.5 w-3.5" aria-hidden /> One-time</>
+                    ) : (
+                      <><Calendar className="h-3.5 w-3.5" aria-hidden /> Monthly</>
+                    )}
                   </span>
                 </div>
 
@@ -161,7 +166,11 @@ export function DonationSuccessModal({
                     onClick={handleCopyTransactionId}
                     className="px-2 py-1 text-xs font-semibold bg-zinc-200 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 rounded hover:bg-zinc-300 dark:hover:bg-zinc-600 transition-all"
                   >
-                    {copied ? '✓ Copied' : '📋 Copy'}
+                    {copied ? (
+                      <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3 w-3" aria-hidden /> Copied</span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1"><Copy className="h-3 w-3" aria-hidden /> Copy</span>
+                    )}
                   </motion.button>
                 </div>
               </div>
@@ -175,20 +184,20 @@ export function DonationSuccessModal({
               className="space-y-2 mb-6"
             >
               <div className="flex items-start gap-2 text-sm">
-                <span className="text-emerald-600 dark:text-emerald-400 mt-0.5">✓</span>
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" aria-hidden />
                 <span className="text-zinc-700 dark:text-zinc-300">
                   Receipt sent to your email
                 </span>
               </div>
               <div className="flex items-start gap-2 text-sm">
-                <span className="text-emerald-600 dark:text-emerald-400 mt-0.5">✓</span>
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" aria-hidden />
                 <span className="text-zinc-700 dark:text-zinc-300">
                   Your donation helps this campaign
                 </span>
               </div>
               {donationType === 'monthly' && (
                 <div className="flex items-start gap-2 text-sm">
-                  <span className="text-emerald-600 dark:text-emerald-400 mt-0.5">✓</span>
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" aria-hidden />
                   <span className="text-zinc-700 dark:text-zinc-300">
                     Your payment will renew monthly
                   </span>
@@ -202,9 +211,10 @@ export function DonationSuccessModal({
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={handleShare}
-                className="w-full px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-semibold transition-all"
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-semibold transition-all"
               >
-                📢 Share This Campaign
+                <Megaphone className="h-4 w-4" aria-hidden />
+                Share This Campaign
               </motion.button>
 
               <motion.button
@@ -224,8 +234,9 @@ export function DonationSuccessModal({
               transition={{ delay: 0.5 }}
               className="text-center mt-4"
             >
-              <p className="text-xs text-zinc-600 dark:text-zinc-400">
-                🔒 Transaction secured by Stripe
+              <p className="flex items-center justify-center gap-1 text-xs text-zinc-600 dark:text-zinc-400">
+                <Lock className="h-3 w-3" aria-hidden />
+                Transaction secured by Stripe
               </p>
             </motion.div>
           </motion.div>

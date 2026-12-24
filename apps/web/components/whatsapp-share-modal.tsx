@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Copy, MessageCircle, Share2, X } from 'lucide-react';
+import { Copy, MessageCircle, Share2, X, Lightbulb } from 'lucide-react';
 import { useFocusTrap } from '../lib/use-focus-trap';
 
 interface WhatsAppShareModalProps {
@@ -188,8 +188,9 @@ export const WhatsAppShareModal: React.FC<WhatsAppShareModalProps> = ({
 
               {/* Motivation */}
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 dark:bg-blue-900/40 dark:border-blue-800">
-                <p className="text-sm text-blue-900 dark:text-blue-200">
-                  <strong>💡 Tip:</strong> Each person you refer that signs the petition earns you <strong>+5 trust points</strong>! Help change Liberia today.
+                <p className="flex items-start gap-1.5 text-sm text-blue-900 dark:text-blue-200">
+                  <Lightbulb className="h-4 w-4 shrink-0 translate-y-0.5" aria-hidden />
+                  <span><strong>Tip:</strong> Each person you refer that signs the petition earns you <strong>+5 trust points</strong>! Help change Liberia today.</span>
                 </p>
               </div>
 

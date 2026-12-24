@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Mail } from 'lucide-react';
 import { apiPost } from '../lib/api';
 import { useCounties } from '../lib/use-counties';
 import { useAuthStore } from '../lib/store';
@@ -283,8 +284,9 @@ export function PollSubmissionForm({ onSuccess }: { onSuccess?: () => void }) {
         {loading ? 'Submitting…' : 'Submit Poll Idea for Approval'}
       </button>
 
-      <p className="text-xs text-zinc-500 dark:text-neutral-400">
-        📧 You&apos;ll be notified by email once our admin team reviews and approves your poll.
+      <p className="flex items-center gap-1 text-xs text-zinc-500 dark:text-neutral-400">
+        <Mail className="h-3.5 w-3.5" aria-hidden />
+        You&apos;ll be notified by email once our admin team reviews and approves your poll.
       </p>
     </form>
   );

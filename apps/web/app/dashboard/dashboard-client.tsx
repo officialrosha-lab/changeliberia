@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import React, { FormEvent, useEffect, useState } from 'react';
-import { X } from 'lucide-react';
+import { X, IdCard, CheckCircle2, Copy, Share2, MessageCircle, Mail, PenLine } from 'lucide-react';
 import { ApiError, apiGet, apiGetBlob, apiPatch, apiPost, apiPostFormData } from '../../lib/api';
 import { useAuthStore } from '../../lib/store';
 import { useSystemSettings } from '../../lib/use-system-settings';
@@ -614,8 +614,8 @@ const [shareOpenId, setShareOpenId] = useState<string | null>(null);
 
             <form onSubmit={submitId} className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 dark:border-emerald-800 dark:bg-emerald-950/30">
               <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-lg text-white shadow-sm dark:bg-emerald-500">
-                  🪪
+                <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm dark:bg-emerald-500">
+                  <IdCard className="h-5 w-5" aria-hidden />
                 </span>
                 <div>
                   <p className="font-bold text-emerald-950 dark:text-emerald-200">Submit an ID for review</p>
@@ -830,7 +830,11 @@ const [shareOpenId, setShareOpenId] = useState<string | null>(null);
                             onClick={() => void copyLink(petitionUrl)}
                             className="flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-semibold text-zinc-700 transition hover:bg-zinc-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"
                           >
-                            {copied ? '✓ Copied!' : '📋 Copy link'}
+                            {copied ? (
+                              <span className="inline-flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Copied!</span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1"><Copy className="h-3.5 w-3.5" aria-hidden /> Copy link</span>
+                            )}
                           </button>
                           <a
                             href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(petitionUrl)}`}
@@ -838,7 +842,7 @@ const [shareOpenId, setShareOpenId] = useState<string | null>(null);
                             rel="noopener noreferrer"
                             className="flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-semibold text-zinc-700 transition hover:bg-zinc-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"
                           >
-                            📘 Facebook
+                            <Share2 className="h-3.5 w-3.5" aria-hidden /> Facebook
                           </a>
                           <a
                             href={`https://wa.me/?text=${encodeURIComponent(shareText + ' ' + petitionUrl)}`}
@@ -846,7 +850,7 @@ const [shareOpenId, setShareOpenId] = useState<string | null>(null);
                             rel="noopener noreferrer"
                             className="flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-semibold text-zinc-700 transition hover:bg-zinc-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"
                           >
-                            💬 WhatsApp
+                            <MessageCircle className="h-3.5 w-3.5" aria-hidden /> WhatsApp
                           </a>
                           <a
                             href={`https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(petitionUrl)}`}
@@ -860,7 +864,7 @@ const [shareOpenId, setShareOpenId] = useState<string | null>(null);
                             href={`mailto:?subject=${encodeURIComponent(p.title)}&body=${encodeURIComponent(shareText + '\n\n' + petitionUrl)}`}
                             className="flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-semibold text-zinc-700 transition hover:bg-zinc-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"
                           >
-                            ✉️ Email
+                            <Mail className="h-3.5 w-3.5" aria-hidden /> Email
                           </a>
                         </div>
                       </div>
@@ -881,7 +885,7 @@ const [shareOpenId, setShareOpenId] = useState<string | null>(null);
                 href="/create"
                 className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 active:scale-95 dark:bg-emerald-500 dark:hover:bg-emerald-400"
               >
-                ✍️ Start your first petition
+                <PenLine className="h-4 w-4" aria-hidden /> Start your first petition
               </Link>
             </div>
           ) : null}

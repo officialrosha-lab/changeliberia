@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
+import { MapPin, Laptop, IdCard, CheckCircle2 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { apiGet, apiPatch } from '../../lib/api';
 import { useAuthStore } from '../../lib/store';
 import { Card } from '../ui/card';
@@ -185,10 +187,10 @@ export function ProfileSettings() {
           </h3>
           <div className="space-y-2">
             {([
-              { key: 'geo', label: 'Liberia Location Confirmed', icon: '📍' },
-              { key: 'device', label: 'Device Linked', icon: '💻' },
-              { key: 'idDocument', label: 'ID Document Submitted', icon: '🆔' },
-            ] as const).map((item) => {
+              { key: 'geo', label: 'Liberia Location Confirmed', Icon: MapPin },
+              { key: 'device', label: 'Device Linked', Icon: Laptop },
+              { key: 'idDocument', label: 'ID Document Submitted', Icon: IdCard },
+            ] as { key: 'geo' | 'device' | 'idDocument'; label: string; Icon: LucideIcon }[]).map((item) => {
               const done = verification[item.key];
               return (
                 <div
@@ -200,13 +202,13 @@ export function ProfileSettings() {
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-base">{item.icon}</span>
+                    <item.Icon className="h-4 w-4" aria-hidden />
                     <span className={`text-sm font-semibold ${done ? 'text-emerald-900 dark:text-emerald-200' : 'text-zinc-800 dark:text-neutral-200'}`}>
                       {item.label}
                     </span>
                   </div>
-                  <span className={`text-xs font-bold ${done ? 'text-emerald-700 dark:text-emerald-400' : 'text-zinc-500 dark:text-neutral-400'}`}>
-                    {done ? '✓ Verified' : 'Pending'}
+                  <span className={`flex items-center gap-1 text-xs font-bold ${done ? 'text-emerald-700 dark:text-emerald-400' : 'text-zinc-500 dark:text-neutral-400'}`}>
+                    {done ? (<><CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> Verified</>) : 'Pending'}
                   </span>
                 </div>
               );

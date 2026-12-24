@@ -1,5 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import {
+  PenLine,
+  Camera,
+  Smartphone,
+  Share2,
+  Handshake,
+  Newspaper,
+  Clock,
+  RefreshCw,
+  MessageCircle,
+  Globe2,
+  Lightbulb,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { SiteFooter } from '../../components/site-footer';
 
 export const metadata: Metadata = {
@@ -8,45 +22,45 @@ export const metadata: Metadata = {
   alternates: { canonical: '/collect-signatures' },
 };
 
-const STEPS = [
+const STEPS: { step: string; Icon: LucideIcon; title: string; body: string; tip: string }[] = [
   {
     step: '01',
-    icon: '📝',
+    Icon: PenLine,
     title: 'Write a compelling petition',
     body: 'A clear title, honest summary, and detailed description make people want to sign. Explain exactly what the problem is, who is responsible, and what specific action you are asking for. Petitions with a strong "why" collect three times more signatures.',
     tip: 'Include personal testimony. "This road has injured 12 schoolchildren this year" is more powerful than "the road is bad."',
   },
   {
     step: '02',
-    icon: '📸',
+    Icon: Camera,
     title: 'Add photos or video',
     body: 'Visual evidence makes your petition more credible and shareable. Add a cover image that shows the issue — a damaged road, a flooded community, an overcrowded clinic. Videos embedded from YouTube work too.',
     tip: 'A real photo you took yourself always beats a stock image.',
   },
   {
     step: '03',
-    icon: '📱',
+    Icon: Smartphone,
     title: 'Share on WhatsApp first',
     body: 'WhatsApp is the fastest way to reach Liberians. Share the petition link in your community groups, family chats, and church groups. A personal message ("I submitted this petition — please sign and share") gets far more responses than a bare link.',
     tip: 'Send to 5 people who you know will sign, then ask each of them to share it with 5 more.',
   },
   {
     step: '04',
-    icon: '📲',
+    Icon: Share2,
     title: 'Post on Facebook and other social media',
     body: 'Copy the petition link and share it on Facebook with a short caption explaining the issue. Tag local community pages, journalists, NGOs, and civil society organisations that care about the topic. Public posts spread faster than private shares.',
     tip: 'Post updates when you hit milestones — "We reached 500 signatures!" drives a second wave of shares.',
   },
   {
     step: '05',
-    icon: '🤝',
+    Icon: Handshake,
     title: 'Engage community leaders',
     body: 'Contact local chiefs, pastors, community union leaders, women\'s groups, and student associations. Ask them to sign and encourage their networks. A single endorsement from a respected community leader can unlock hundreds of signatures.',
     tip: 'Brief them clearly: "This affects our community because..." — make it personal to their constituency.',
   },
   {
     step: '06',
-    icon: '📰',
+    Icon: Newspaper,
     title: 'Reach out to media',
     body: 'Send your petition link to radio stations, newspapers, and online news sites that cover Liberian civic issues. Journalists are looking for stories with verified public support. A petition with 1,000 signatures is a credible news story.',
     tip: 'Keep your media pitch to three sentences: the problem, why it matters now, and the link.',
@@ -60,11 +74,11 @@ const MILESTONES = [
   { count: '5,000+', label: 'National attention', body: 'Petitions at this scale attract national media coverage and political attention. This is the level that prompts cabinet-level responses.' },
 ];
 
-const TIPS = [
-  { icon: '⏰', title: 'Post at the right time', body: 'Evenings (7–9 PM GMT) and Sundays get the most engagement from Liberians on social media.' },
-  { icon: '🔄', title: 'Post regular updates', body: 'Use the Updates section of your petition to share progress. Supporters get notified and often share again.' },
-  { icon: '💬', title: 'Respond to comments', body: 'Engaging with supporters and questions in the comments section builds trust and keeps the petition alive in feeds.' },
-  { icon: '🌍', title: 'Reach the diaspora', body: 'Liberians in the USA, Ghana, UK, and Côte d\'Ivoire are active on social media. Their signatures are counted separately but add significant credibility.' },
+const TIPS: { Icon: LucideIcon; title: string; body: string }[] = [
+  { Icon: Clock, title: 'Post at the right time', body: 'Evenings (7–9 PM GMT) and Sundays get the most engagement from Liberians on social media.' },
+  { Icon: RefreshCw, title: 'Post regular updates', body: 'Use the Updates section of your petition to share progress. Supporters get notified and often share again.' },
+  { Icon: MessageCircle, title: 'Respond to comments', body: 'Engaging with supporters and questions in the comments section builds trust and keeps the petition alive in feeds.' },
+  { Icon: Globe2, title: 'Reach the diaspora', body: 'Liberians in the USA, Ghana, UK, and Côte d\'Ivoire are active on social media. Their signatures are counted separately but add significant credibility.' },
 ];
 
 export default function CollectSignaturesPage() {
@@ -121,13 +135,14 @@ export default function CollectSignaturesPage() {
                   </div>
                   <div className="min-w-0 flex-1 rounded-2xl border border-zinc-200 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-800">
                     <div className="flex items-center gap-2">
-                      <span className="text-xl">{s.icon}</span>
+                      <s.Icon className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden />
                       <h3 className="font-bold text-zinc-900 dark:text-neutral-50">{s.title}</h3>
                     </div>
                     <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-neutral-400">{s.body}</p>
-                    <div className="mt-3 rounded-xl bg-emerald-50 px-4 py-2.5 dark:bg-emerald-950/50">
+                    <div className="mt-3 flex items-start gap-1.5 rounded-xl bg-emerald-50 px-4 py-2.5 dark:bg-emerald-950/50">
+                      <Lightbulb className="h-3.5 w-3.5 shrink-0 translate-y-0.5 text-emerald-700 dark:text-emerald-300" aria-hidden />
                       <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                        💡 Pro tip: {s.tip}
+                        Pro tip: {s.tip}
                       </p>
                     </div>
                   </div>
@@ -176,7 +191,7 @@ export default function CollectSignaturesPage() {
                   key={t.title}
                   className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-neutral-700 dark:bg-neutral-800"
                 >
-                  <span className="text-2xl">{t.icon}</span>
+                  <t.Icon className="h-6 w-6 text-emerald-600 dark:text-emerald-400" aria-hidden />
                   <h3 className="mt-3 text-sm font-bold text-zinc-900 dark:text-neutral-50">{t.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-neutral-400">{t.body}</p>
                 </div>

@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Sparkles, Zap, Globe2, Star, Flame, Trophy } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 
 type Badge = {
   badgeType: string;
@@ -15,12 +17,12 @@ type Props = {
   displayMode?: 'compact' | 'detailed';
 };
 
-const BADGE_ICONS = {
-  SHARE_WIZARD: '🧙',
-  VIRAL_HERO: '🦸',
-  NETWORK_BUILDER: '🌐',
-  INFLUENCER: '⭐',
-  STREAK_MASTER: '🔥',
+const BADGE_ICONS: Record<string, LucideIcon> = {
+  SHARE_WIZARD: Sparkles,
+  VIRAL_HERO: Zap,
+  NETWORK_BUILDER: Globe2,
+  INFLUENCER: Star,
+  STREAK_MASTER: Flame,
 };
 
 const BADGE_COLORS = {
@@ -90,15 +92,18 @@ export function BadgeDisplay({
         // Compact view: badge icons in a row
         <div className="space-y-2">
           <div className="flex flex-wrap gap-2">
-            {badges.map((badge, idx) => (
-              <div 
-                key={idx}
-                title={`${badge.badgeType} (${badge.multiplier}x multiplier)`}
-                className="text-2xl cursor-help"
-              >
-                {BADGE_ICONS[badge.badgeType as keyof typeof BADGE_ICONS] || '🏆'}
-              </div>
-            ))}
+            {badges.map((badge, idx) => {
+              const Icon = BADGE_ICONS[badge.badgeType] || Trophy;
+              return (
+                <div
+                  key={idx}
+                  title={`${badge.badgeType} (${badge.multiplier}x multiplier)`}
+                  className="cursor-help"
+                >
+                  <Icon className="h-7 w-7" aria-hidden />
+                </div>
+              );
+            })}
           </div>
           {totalMultiplier > 1 && (
             <div className="text-xs font-semibold text-green-700 bg-green-50 rounded px-2 py-1 inline-block dark:text-green-400 dark:bg-green-950/30">
@@ -118,15 +123,15 @@ export function BadgeDisplay({
             )}
           </div>
 
-          {badges.map((badge, idx) => (
-            <div 
+          {badges.map((badge, idx) => {
+            const Icon = BADGE_ICONS[badge.badgeType] || Trophy;
+            return (
+            <div
               key={idx}
               className={`rounded-lg p-3 ${BADGE_COLORS[badge.badgeType as keyof typeof BADGE_COLORS] || 'bg-gray-100 text-gray-700 dark:bg-neutral-800 dark:text-neutral-200'}`}
             >
               <div className="flex items-start gap-3">
-                <span className="text-3xl">
-                  {BADGE_ICONS[badge.badgeType as keyof typeof BADGE_ICONS] || '🏆'}
-                </span>
+                <Icon className="h-8 w-8" aria-hidden />
                 <div className="flex-1">
                   <p className="font-semibold text-sm">
                     {badge.badgeType.replace(/_/g, ' ')}
@@ -140,7 +145,8 @@ export function BadgeDisplay({
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
 
           {badges.length > 0 && (
             <div className="rounded-lg bg-blue-50 p-3 mt-4 dark:bg-blue-900/40">

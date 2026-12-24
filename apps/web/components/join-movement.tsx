@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Megaphone, CheckCircle2 } from 'lucide-react';
 import { apiGet, apiPost, apiDelete } from '../lib/api';
 import { useAuthStore } from '../lib/store';
 import { useToast } from '../lib/toast-context';
@@ -68,8 +69,8 @@ export function JoinMovement() {
   return (
     <Card rounded="3xl" className="p-6 shadow-sm">
       <div className="flex items-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-2xl dark:bg-emerald-950">
-          ✊
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">
+          <Megaphone className="h-6 w-6" aria-hidden />
         </div>
         <div>
           <h2 className="text-lg font-bold text-zinc-900 dark:text-neutral-50">
@@ -91,7 +92,7 @@ export function JoinMovement() {
       {isMember ? (
         <div className="mt-5 space-y-3">
           <div className="flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
-            <span>✅</span>
+            <CheckCircle2 className="h-4 w-4" aria-hidden />
             You are a member — thank you for your solidarity.
           </div>
           <button

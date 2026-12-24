@@ -1,6 +1,7 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
+import { CheckCircle2 } from 'lucide-react';
 
 export interface Badge {
   id: string;
@@ -264,7 +265,7 @@ export function GamificationPanel({
                           animate={{ scale: 1 }}
                           className="text-xs text-amber-600 dark:text-amber-400 font-semibold"
                         >
-                          ✓ Unlocked
+                          <CheckCircle2 className="inline-block h-3 w-3 -translate-y-px" aria-hidden /> Unlocked
                         </motion.span>
                       )}
                     </div>

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { ClipboardList, Shield, Megaphone } from 'lucide-react';
 import { EmailSignupForm } from './email-signup-form';
 import { GoogleAuthButton } from '../../../components/google-auth-button';
 import { Card } from '../../../components/ui/card';
@@ -75,24 +76,24 @@ export default function SignupPage() {
             <ul className="mt-5 space-y-4">
               {[
                 {
-                  icon: '📋',
+                  Icon: ClipboardList,
                   title: 'Launch petitions',
                   desc: 'Start and manage campaigns from one dashboard.',
                 },
                 {
-                  icon: '🛡️',
+                  Icon: Shield,
                   title: 'Build trust',
                   desc: 'Complete verification so your campaigns carry more credibility with decision-makers.',
                 },
                 {
-                  icon: '📣',
+                  Icon: Megaphone,
                   title: 'Keep supporters informed',
                   desc: 'Post updates and respond to momentum as your campaign grows.',
                 },
-              ].map(({ icon, title, desc }) => (
+              ].map(({ Icon, title, desc }) => (
                 <li key={title} className="flex items-start gap-3">
-                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-white/20 text-xl backdrop-blur-sm">
-                    {icon}
+                  <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm">
+                    <Icon className="h-5 w-5" aria-hidden />
                   </span>
                   <div>
                     <p className="font-semibold text-white">{title}</p>

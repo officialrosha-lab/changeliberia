@@ -1,3 +1,5 @@
+import { BadgeCheck } from 'lucide-react';
+
 interface OfficialProfile {
   id: string;
   slug: string;
@@ -52,7 +54,8 @@ export function OfficialProfileCard({ profile }: { profile: OfficialProfile }) {
         )}
         <div className="min-w-0">
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800 dark:bg-emerald-900 dark:text-emerald-300">
-            ✓ Verified Government Official
+            <BadgeCheck className="h-3.5 w-3.5" aria-hidden />
+            Verified Government Official
           </span>
           <h1 className="mt-2 text-2xl font-extrabold text-zinc-900 dark:text-white break-words">{profile.name}</h1>
           <p className="mt-1 text-sm text-zinc-500 dark:text-neutral-400">

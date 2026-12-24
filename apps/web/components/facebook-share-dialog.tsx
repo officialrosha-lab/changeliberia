@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { CheckCircle2 } from 'lucide-react';
 import { apiPost } from '../lib/api';
 import { useAuthStore } from '../lib/store';
 
@@ -90,7 +91,7 @@ export function FacebookShareDialog({
         {shared ? (
           <div className="mt-4 rounded-lg bg-green-50 p-4 dark:bg-green-950/30">
             <div className="flex items-start gap-3">
-              <span className="text-2xl">✓</span>
+              <CheckCircle2 className="h-6 w-6 text-green-600 dark:text-green-400" aria-hidden />
               <div>
                 <p className="font-semibold text-green-800 dark:text-green-300">Thanks for sharing!</p>
                 <p className="mt-1 text-sm text-green-700 dark:text-green-400">
@@ -120,10 +121,10 @@ export function FacebookShareDialog({
             <div className="rounded-lg bg-purple-50 p-4 dark:bg-purple-950/30">
               <p className="text-sm font-semibold text-purple-900 dark:text-purple-200">Sharing benefits</p>
               <ul className="mt-2 space-y-1 text-xs text-purple-700 dark:text-purple-300">
-                <li>✓ Earn Trust Points for every share</li>
-                <li>✓ Unlock social badges</li>
-                <li>✓ Track your viral impact</li>
-                <li>✓ Compete on leaderboards</li>
+                <li className="flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden /> Earn Trust Points for every share</li>
+                <li className="flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden /> Unlock social badges</li>
+                <li className="flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden /> Track your viral impact</li>
+                <li className="flex items-center gap-1"><CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden /> Compete on leaderboards</li>
               </ul>
             </div>
 

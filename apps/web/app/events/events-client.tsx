@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
+import { MapPin, CheckCircle2 } from 'lucide-react';
 import { apiGet, apiPost } from '../../lib/api';
 import { useAuthStore } from '../../lib/store';
 import { SiteFooter } from '../../components/site-footer';
@@ -184,7 +185,10 @@ export function EventsClient() {
                         {formatDateRange(event.startsAt, event.endsAt)}
                       </p>
                       {event.location && (
-                        <p className="text-sm text-zinc-600 dark:text-neutral-400">📍 {event.location}</p>
+                        <p className="flex items-center gap-1 text-sm text-zinc-600 dark:text-neutral-400">
+                          <MapPin className="h-3.5 w-3.5" aria-hidden />
+                          {event.location}
+                        </p>
                       )}
                       {event.description && (
                         <p className="text-sm text-zinc-600 dark:text-neutral-400">{event.description}</p>
@@ -192,8 +196,9 @@ export function EventsClient() {
 
                       {isRegistered ? (
                         <div className="flex items-center gap-3">
-                          <span className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">
-                            ✓ You&apos;re registered
+                          <span className="flex items-center gap-1 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                            <CheckCircle2 className="h-4 w-4" aria-hidden />
+                            You&apos;re registered
                           </span>
                           <Button
                             variant="secondary"

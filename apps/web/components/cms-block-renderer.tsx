@@ -3,6 +3,7 @@
 import { CMSBlock } from '../lib/cms';
 import { useEffect } from 'react';
 import Link from 'next/link';
+import { CheckCircle2 } from 'lucide-react';
 import { apiPost } from '../lib/api';
 import { Card } from './ui/card';
 
@@ -238,7 +239,7 @@ function GridBlock({ title, items, columns = 2 }: GridBlockProps) {
                 <ul className="mt-4 space-y-2">
                   {item.details.map((detail, idx2) => (
                     <li key={idx2} className="flex items-start gap-2 text-sm text-zinc-600 dark:text-neutral-300">
-                      <span className="flex-shrink-0 text-emerald-600 dark:text-emerald-400">✓</span>
+                      <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden />
                       <span>{detail}</span>
                     </li>
                   ))}

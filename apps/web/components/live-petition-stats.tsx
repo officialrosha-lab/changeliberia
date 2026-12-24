@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { io, Socket } from 'socket.io-client';
+import { PartyPopper } from 'lucide-react';
 import { apiGet } from '../lib/api';
 
 interface SignatureBreakdown {
@@ -178,8 +179,15 @@ export function LivePetitionStats({
             style={{ width: `${milestoneProgress}%` }}
           />
         </div>
-        <p className="mt-1.5 text-xs text-amber-600 dark:text-amber-500">
-          {toNextMilestone > 0 ? `${toNextMilestone.toLocaleString()} more needed` : '🎉 Milestone reached!'}
+        <p className="mt-1.5 flex items-center gap-1 text-xs text-amber-600 dark:text-amber-500">
+          {toNextMilestone > 0 ? (
+            `${toNextMilestone.toLocaleString()} more needed`
+          ) : (
+            <>
+              <PartyPopper className="h-3.5 w-3.5" aria-hidden />
+              Milestone reached!
+            </>
+          )}
         </p>
       </div>
 

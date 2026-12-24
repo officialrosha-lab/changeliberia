@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
+import { Flame } from 'lucide-react';
 
 interface TrendingItem {
   id: string;
@@ -97,7 +98,8 @@ export function TrendingTicker() {
                         className="px-5 text-white hover:text-blue-200 hover:underline transition-colors"
                         tabIndex={dupe === 0 ? 0 : -1}
                       >
-                        🔥 <span className="font-medium">{item.title}</span>
+                        <Flame className="inline-block h-3 w-3 -translate-y-px" aria-hidden />{' '}
+                        <span className="font-medium">{item.title}</span>
                         {item.signaturesCount > 0 && (
                           <span className="text-blue-200 ml-1">
                             — {item.signaturesCount.toLocaleString()} signatures

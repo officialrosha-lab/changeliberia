@@ -1,5 +1,19 @@
 import Link from 'next/link';
 import { Metadata } from 'next';
+import {
+  Users,
+  PenLine,
+  Search,
+  Handshake,
+  BarChart3,
+  GraduationCap,
+  Stethoscope,
+  Wheat,
+  Briefcase,
+  Laptop,
+  Scale,
+  CheckCircle2,
+} from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Lead change in your community | Change Liberia',
@@ -63,7 +77,7 @@ export default function LeadersPage() {
                   'Flagging issues that matter to your community before they escalate',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3 text-zinc-600 dark:text-neutral-300">
-                    <span className="mt-1 flex-shrink-0 text-emerald-600 dark:text-emerald-400">✓</span>
+                    <CheckCircle2 className="mt-1 h-4 w-4 flex-shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -72,7 +86,7 @@ export default function LeadersPage() {
 
             <div className="flex items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-100 to-emerald-50 p-8 dark:from-emerald-900/30 dark:to-emerald-800/10">
               <div className="text-center">
-                <p className="text-5xl">👥</p>
+                <Users className="mx-auto h-14 w-14 text-emerald-600 dark:text-emerald-400" aria-hidden />
                 <p className="mt-4 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
                   Every ambassador strengthens the movement
                 </p>
@@ -99,33 +113,33 @@ export default function LeadersPage() {
                 title: 'Apply',
                 description:
                   'Tell us about your community and why you want to represent it. Takes about five minutes.',
-                icon: '📝',
+                Icon: PenLine,
               },
               {
                 step: '2',
                 title: 'Get reviewed',
                 description:
                   'Our team reads every application personally — no automated approval, no quotas.',
-                icon: '🔍',
+                Icon: Search,
               },
               {
                 step: '3',
                 title: 'Start organizing',
                 description:
                   'Once approved, help your community raise issues, write petitions, and gather verified signatures.',
-                icon: '🤝',
+                Icon: Handshake,
               },
               {
                 step: '4',
                 title: 'Track the outcome',
                 description:
                   'Every petition you help launch is tracked publicly — including whether the responsible authority responded.',
-                icon: '📊',
+                Icon: BarChart3,
               },
             ].map((item, idx) => (
               <div key={idx} className="rounded-xl border border-zinc-200 bg-white p-6 dark:border-neutral-700 dark:bg-neutral-900">
                 <div className="flex items-center justify-between">
-                  <span className="text-3xl">{item.icon}</span>
+                  <item.Icon className="h-8 w-8 text-emerald-600 dark:text-emerald-400" aria-hidden />
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400">
                     {item.step}
                   </span>
@@ -184,15 +198,15 @@ export default function LeadersPage() {
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { emoji: '👨‍🏫', title: 'Teachers', desc: 'Raising issues in education and youth affairs' },
-              { emoji: '👩‍⚕️', title: 'Healthcare workers', desc: 'Advocating for clinic access and public health' },
-              { emoji: '🧑‍🌾', title: 'Farmers and traders', desc: 'Pushing for market and agricultural reform' },
-              { emoji: '👩‍💼', title: 'Business owners', desc: 'Organizing around local economic issues' },
-              { emoji: '🧑‍💻', title: 'Youth organizers', desc: 'Mobilizing young people for civic action' },
-              { emoji: '👩‍⚖️', title: 'Community advocates', desc: 'Championing justice and governance reform' },
+              { Icon: GraduationCap, title: 'Teachers', desc: 'Raising issues in education and youth affairs' },
+              { Icon: Stethoscope, title: 'Healthcare workers', desc: 'Advocating for clinic access and public health' },
+              { Icon: Wheat, title: 'Farmers and traders', desc: 'Pushing for market and agricultural reform' },
+              { Icon: Briefcase, title: 'Business owners', desc: 'Organizing around local economic issues' },
+              { Icon: Laptop, title: 'Youth organizers', desc: 'Mobilizing young people for civic action' },
+              { Icon: Scale, title: 'Community advocates', desc: 'Championing justice and governance reform' },
             ].map((leader, idx) => (
               <div key={idx} className="rounded-xl border border-zinc-200 bg-white p-6 text-center dark:border-neutral-700 dark:bg-neutral-900">
-                <p className="text-4xl">{leader.emoji}</p>
+                <leader.Icon className="mx-auto h-9 w-9 text-emerald-600 dark:text-emerald-400" aria-hidden />
                 <h3 className="mt-3 font-semibold text-zinc-900 dark:text-white">{leader.title}</h3>
                 <p className="mt-1 text-sm text-zinc-600 dark:text-neutral-400">{leader.desc}</p>
               </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { PenLine, Lock, MapPin } from 'lucide-react';
 import { apiGet } from '../../../lib/api';
 import { PetitionGovernmentPanel } from '../../../components/petition-government';
 import { PetitionPromotePanel } from '../../../components/petition-promote-panel';
@@ -220,10 +221,10 @@ export default async function PetitionPage({
             <Card rounded="3xl" className="p-6 shadow-sm md:p-8">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                  🟢 Active campaign
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden /> Active campaign
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-                  ✎ {petition.signaturesCount.toLocaleString()} signatures
+                  <PenLine className="h-3.5 w-3.5" aria-hidden /> {petition.signaturesCount.toLocaleString()} signatures
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                   <span className="relative flex h-1.5 w-1.5">
@@ -234,7 +235,7 @@ export default async function PetitionPage({
                 </span>
                 {petition.isAnonymous && (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-600 dark:bg-neutral-800 dark:text-neutral-400">
-                    🔒 Anonymous petition
+                    <Lock className="h-3.5 w-3.5" aria-hidden /> Anonymous petition
                   </span>
                 )}
               </div>
@@ -256,7 +257,7 @@ export default async function PetitionPage({
                   ))}
                   {petition.county && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-                      📍 {petition.county}
+                      <MapPin className="h-3.5 w-3.5" aria-hidden /> {petition.county}
                     </span>
                   )}
                 </div>

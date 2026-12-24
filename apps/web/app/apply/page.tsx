@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { Megaphone, ClipboardList, Handshake } from 'lucide-react';
 import { AmbassadorApplicationForm } from '../../components/ambassador-application-form';
 import { Card } from '../../components/ui/card';
 
@@ -68,23 +69,23 @@ export default function ApplyPage() {
           <div className="mt-12 grid gap-8 sm:grid-cols-3">
             {[
               {
-                icon: '📢',
+                Icon: Megaphone,
                 title: 'Spread Awareness',
                 description: "Tell your neighbors what's happening and how signing a petition actually helps.",
               },
               {
-                icon: '📋',
+                Icon: ClipboardList,
                 title: 'Drive Petitions',
                 description: 'Turn a shared complaint into a properly written petition people will actually sign.',
               },
               {
-                icon: '🤝',
+                Icon: Handshake,
                 title: 'Represent Your Community',
                 description: 'Speak for your ward, town, or county — with your name attached, not lost in the crowd.',
               },
             ].map((benefit, idx) => (
               <div key={idx} className="rounded-lg border border-emerald-100 bg-emerald-50/50 p-6 dark:border-emerald-900/30 dark:bg-emerald-950/20">
-                <p className="text-4xl">{benefit.icon}</p>
+                <benefit.Icon className="h-9 w-9 text-emerald-600 dark:text-emerald-400" aria-hidden />
                 <h3 className="mt-4 font-semibold text-zinc-900 dark:text-white">{benefit.title}</h3>
                 <p className="mt-2 text-sm text-zinc-600 dark:text-neutral-400">{benefit.description}</p>
               </div>
